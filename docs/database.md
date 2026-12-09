@@ -1,1 +1,0 @@
-Menggunakan MariaDb sebagai database
