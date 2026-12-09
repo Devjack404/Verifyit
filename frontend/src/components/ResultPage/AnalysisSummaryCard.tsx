@@ -7,7 +7,7 @@ export default function AnalysisSummarryCard({ hasil }: { hasil: AnalyzeResult }
     const alasan = hasil.shap
         .filter((s) => (phishing ? s.contribution > 0 : s.contribution < 0))
         .slice(0, 3)
-        .map((s) => featureName(s.feature).toLowerCase());
+        .map((s) => featureName(s.feature).toLowerCase().replace("tld", "TLD"));
 
     return (
         <>
