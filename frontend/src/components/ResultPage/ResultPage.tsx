@@ -4,12 +4,15 @@ import AnalysisIndicatorsContainer from "./AnalysisIndicatorsContainer";
 import UrlChecker from "./UrlChecker";
 import AboutSecurityContainer from "./AboutSecurityContainer";
 
+import type { AnalyzeResult } from "../../types/analyze";
+
 type ResultPageProps = {
-    url : string;
+    hasil : AnalyzeResult;
+    dateTime : string;
 }
 
 
-export default function ResultPage ({url}: ResultPageProps){
+export default function ResultPage ({hasil, dateTime}: ResultPageProps){
     return (
         <div className="w-full max-w-7xl">
             {/* Analysis Summary Container */}
@@ -17,7 +20,7 @@ export default function ResultPage ({url}: ResultPageProps){
 
                 {/* left container  */}
                 <div className="flex-1">
-                    <AnalysisSummarryContainer  url={url} />
+                    <AnalysisSummarryContainer hasil={hasil} dateTime={dateTime} />
                 </div>
 
                 {/* Right Container */}

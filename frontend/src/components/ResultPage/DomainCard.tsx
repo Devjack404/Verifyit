@@ -1,42 +1,26 @@
 import ShieldIcon from "../icons/ShieldIcon"
-import { fetchingDataUrl } from "./FetchingDataURL"
-import { useEffect, useState } from "react"
 
 interface DomaincardProps{
     url : string;
+    dateTime : string;
 }
 
-interface AnalyzeResult {
-    protocolResult : {
-        status : string;
-        message : string;
-        protocol : string
-    };
-
-    ipResult : {
-        message : string;
-        hostname : string;
+function ambilHost(url : string){
+    try {
+        return new URL(url.includes("//") ? url : "https://" + url).hostname;
+    } catch {
+        return url;
     }
 }
 
-
-export default function DomainCard ({url} : DomaincardProps){
-    const [data, setData] = useState <AnalyzeResult | null>(null);
-
-    useEffect(() => {
-        fetchingDataUrl(url).then((result) => {
-            console.log("Hasil backend:", result);
-            setData(result);
-        });
-    }, [url]);
-
+export default function DomainCard ({url, dateTime} : DomaincardProps){
     return (
         <div className="flex w-full items-start justify-between bg-gray-50 ">
             {/* Left */}
             <div>
-                <h2 className="text-3xl font-bold">{data?.ipResult.hostname}</h2>
+                <h2 className="text-3xl font-bold">{ambilHost(url)}</h2>
 
-                <p className="mt-2 text-sm text-gray-500">Analysis Date : Oct 24, 2023 | 14 : 32 WIB</p> 
+                <p className="mt-2 text-sm text-gray-500">Analysis Date : {dateTime}</p> 
             </div>
 
             {/* Right */}

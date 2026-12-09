@@ -2,16 +2,19 @@ import DomainCard from "./DomainCard"
 import TrustScoreCard from "./TrustScoreCard"
 import AnalysisSummarryCard from "./AnalysisSummaryCard"
 
+import type { AnalyzeResult } from "../../types/analyze";
+
 type AnalysisSummaryProps = {
-    url : string;
+    hasil : AnalyzeResult;
+    dateTime : string;
 }
 
 export default function AnalysisSummarryContainer ({
-    url, 
+    hasil, dateTime,
     }: AnalysisSummaryProps){
     return (
         <div className="w-full bg-gray-50 p-10 rounded-2xl ">
-            <DomainCard url={url}/>
+            <DomainCard url={hasil.url} dateTime={dateTime}/>
 
             <div className="flex items-start gap-15 mt-10">
                 <TrustScoreCard />
