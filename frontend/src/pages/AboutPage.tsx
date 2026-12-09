@@ -76,10 +76,16 @@ export default function AboutPage() {
                 <Section title="Keterbatasan (baca ini)">
                     <ul className="list-disc pl-6 space-y-2">
                         <li>
-                            <b>Sensitif pada awalan "www."</b>: dalam pengujian, <code>google.com</code>,{" "}
-                            <code>github.com</code>, dan <code>wikipedia.org</code> dinilai phishing (~100%),
-                            sedangkan <code>www.google.com</code> hanya 2%. Kemungkinan besar ini sisa pola data
-                            latih. Karena itu aplikasi menampilkan peringatan untuk URL tanpa "www.".
+                            <b>Awalan "www." diabaikan.</b> Model versi pertama sangat sensitif pada "www.":{" "}
+                            <code>google.com</code> dinilai phishing (~100%) tetapi <code>www.google.com</code> hanya
+                            2%, karena data latih hampir semua URL aslinya berawalan "www.". Model sekarang
+                            dilatih ulang dengan "www." dihapus dari semua URL, dan aplikasi juga menghapusnya
+                            sebelum analisis.
+                        </li>
+                        <li>
+                            <b>Subdomain lain tetap berisiko salah:</b> situs asli dengan subdomain (misalnya{" "}
+                            <code>mail.google.com</code> 28%, <code>docs.python.org</code> 52%) cenderung dinilai
+                            lebih mencurigakan. Angka di path (misalnya <code>/3/</code>) juga menaikkan risiko.
                         </li>
                         <li>
                             Model bisa salah menandai <b>URL asli yang punya path</b> (misalnya{" "}

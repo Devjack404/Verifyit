@@ -4,6 +4,7 @@ Alur: URL -> 11 fitur -> RandomForest (peluang phishing) -> SHAP (alasan per fit
 Jalankan dari folder backend/:  uvicorn main:app --reload --port 8000
 """
 import ipaddress
+import re
 from contextlib import asynccontextmanager
 from urllib.parse import urlparse
 
@@ -61,6 +62,14 @@ def url_valid(url: str) -> bool:
     return bool(e.domain and e.suffix)
 
 
+def normalkan(url: str) -> str:
+    """Samakan bentuk URL dengan data latih: ada skema, dan 'www.' di awal dibuang
+    (features.py hanya membuang 'www.' kalau ada http(s):// dan huruf kecil)."""
+    if "//" not in url:
+        url = "https://" + url
+    return re.sub(r"^(https?://)www\.", r"\1", url, flags=re.IGNORECASE)
+
+
 def ambil_kelas_1(nilai):
     """SHAP bentuknya beda tiap versi: list per kelas, atau array (n, fitur, kelas)."""
     if isinstance(nilai, list):
@@ -86,7 +95,7 @@ def analyze(req: PermintaanAnalisis):
             detail="URL tidak valid. Contoh yang benar: https://contoh.com/login",
         )
 
-    X = state["pembuat"].transform([url])
+    X = state["pembuat"].transform([normalkan(url)])
     peluang = float(state["model"].predict_proba(X)[0, KELAS_PHISHING])
 
     sv = ambil_kelas_1(state["explainer"].shap_values(X))

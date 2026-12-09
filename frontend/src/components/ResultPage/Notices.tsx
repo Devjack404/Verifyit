@@ -1,26 +1,41 @@
 import type { AnalyzeResult } from "../../types/analyze";
 
-function hostDari(url: string) {
-    try {
-        return new URL(url.includes("//") ? url : "https://" + url).hostname;
-    } catch {
-        return "";
-    }
+// Ambil kontribusi SHAP (dalam poin) dan nilai sebuah fitur
+function ambil(hasil: AnalyzeResult, fitur: string) {
+    const s = hasil.shap.find((x) => x.feature === fitur);
+    return { poin: (s?.contribution ?? 0) * 100, nilai: s?.value ?? 0 };
 }
 
 export default function Notices({ hasil }: { hasil: AnalyzeResult }) {
-    const tanpaWww = !hostDari(hasil.url).startsWith("www.");
+    const curiga = hasil.probability >= 0.25; // hanya tampil kalau hasilnya mengarah ke phishing
+    const sub = ambil(hasil, "jml_subdomain");
+    const angka = ambil(hasil, "jml_angka");
+
+    const peringatSubdomain = curiga && sub.nilai > 0 && sub.poin >= 10;
+    const peringatAngka = curiga && angka.nilai > 0 && angka.poin >= 10;
 
     return (
         <div className="mt-8 space-y-4 text-left">
-            {tanpaWww && (
+            {peringatSubdomain && (
                 <div className="rounded-2xl border border-yellow-300 bg-yellow-50 p-5 text-yellow-900">
-                    <p className="font-semibold">Peringatan: URL ini tidak diawali "www."</p>
+                    <p className="font-semibold">Peringatan: subdomain ikut menaikkan risiko</p>
                     <p className="mt-1 leading-7">
-                        Dalam pengujian, model cenderung salah menandai domain asli tanpa "www." sebagai
-                        phishing (contoh: <code>google.com</code> dinilai phishing, tetapi <code>www.google.com</code> aman).
-                        Kemungkinan ini karena pola data latih, bukan karena isi domainnya. Jangan hanya
-                        mengandalkan hasil ini; coba juga dengan awalan "www." dan periksa sumber lain.
+                        Fitur <b>jumlah subdomain</b> menambah peluang phishing sebesar {sub.poin.toFixed(0)} poin.
+                        Model belajar dari data latih yang URL aslinya hampir tidak punya subdomain selain
+                        &quot;www.&quot; (yang sudah diabaikan), jadi situs asli dengan subdomain seperti{" "}
+                        <code>mail.</code> atau <code>docs.</code> bisa ikut dinilai mencurigakan. Periksa
+                        nama domain utamanya, jangan hanya percaya angka ini.
+                    </p>
+                </div>
+            )}
+
+            {peringatAngka && (
+                <div className="rounded-2xl border border-yellow-300 bg-yellow-50 p-5 text-yellow-900">
+                    <p className="font-semibold">Peringatan: angka di URL ikut menaikkan risiko</p>
+                    <p className="mt-1 leading-7">
+                        Fitur <b>jumlah angka</b> menambah peluang phishing sebesar {angka.poin.toFixed(0)} poin
+                        (terhitung {angka.nilai} angka). Angka di path situs asli, misalnya{" "}
+                        <code>/docs/3/</code> atau nomor artikel, bisa membuat model keliru.
                     </p>
                 </div>
             )}
@@ -29,8 +44,9 @@ export default function Notices({ hasil }: { hasil: AnalyzeResult }) {
                 <p className="font-semibold">Disclaimer</p>
                 <p className="mt-1 leading-7">
                     Hasil ini hanyalah perkiraan model dan bisa salah, terutama untuk URL asli yang memiliki
-                    path (misalnya <code>/login</code>). Model hanya membaca teks URL, tidak membuka
-                    websitenya. Gunakan sebagai bahan pertimbangan, bukan kepastian.
+                    path (misalnya <code>/login</code>) atau subdomain. Model hanya membaca teks URL, tidak
+                    membuka websitenya. Awalan &quot;www.&quot; diabaikan saat analisis. Gunakan hasil ini sebagai
+                    bahan pertimbangan, bukan kepastian.
                 </p>
             </div>
         </div>

@@ -146,7 +146,7 @@ uvicorn main:app --reload --port 8000
   - Kalau halaman dibuka tanpa data, arahkan kembali ke `/analyze`.
 - Tambah halaman **Tentang** (`/about`): penjelasan model, dataset, cara kerja SHAP, dan keterbatasan (lihat bagian 8).
 - Tampilkan **disclaimer** di halaman hasil: model bisa salah, terutama untuk URL asli yang punya path.
-- Tampilkan **peringatan** kalau host URL tidak diawali `www.` (model cenderung salah menandai domain asli tanpa www sebagai phishing, lihat bagian 8).
+- Tampilkan **peringatan** berbasis SHAP kalau `jml_subdomain` atau `jml_angka` mendorong ke phishing (model masih cenderung salah untuk subdomain asli seperti `docs.` dan angka di path, lihat bagian 8).
 
 ## 8. Fakta model (untuk halaman Tentang dan laporan)
 
@@ -155,7 +155,7 @@ uvicorn main:app --reload --port 8000
 - Karena itu: data dibagi berdasarkan **domain** (grouped split), dan evaluasi dilakukan pada subset dengan format yang setara.
 - Hasil model final (11 fitur) pada subset format-setara: **F1 phishing 0,617**, **recall 0,523**.
 - Ablasi (F1 phishing): 0,442 → 0,542 → 0,589 → **0,617**.
-- Temuan uji (9 Des 2026): model sangat sensitif pada awalan `www.`. `https://google.com`, `github.com`, `wikipedia.org` dapat peluang phishing ~1,0, tetapi `https://www.google.com` hanya 0,02. Kemungkinan sisa artefak format dataset. **Wajib** ditulis di halaman Tentang dan laporan, dan UI harus menampilkan peringatan khusus untuk URL tanpa `www.`.
+- Temuan uji (9 Des 2026), model versi pertama: sangat sensitif pada awalan `www.`. `https://google.com`, `github.com`, `wikipedia.org` dapat peluang phishing ~1,0, tetapi `https://www.google.com` hanya 0,02. Kemungkinan sisa artefak format dataset. **Sudah diperbaiki**: `features.py` kini membuang `www.` di awal URL dan model dilatih ulang (uji ulang 24 URL: 17/24 → 23/24). Sisa masalah: subdomain lain (`docs.`, `mail.`) dan angka di path masih menaikkan risiko; UI memberi peringatan berbasis SHAP. Angka F1/recall di atas adalah model versi pertama; TODO user: ganti dengan angka model tanpa www.
 - Keterbatasan jujur: model bisa salah menandai URL asli yang punya path sebagai phishing. Fitur hanya dari teks URL (tidak membuka website). Tampilkan ini di UI.
 
 ## 9. Daftar tugas berikutnya

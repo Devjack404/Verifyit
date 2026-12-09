@@ -70,9 +70,9 @@ Detail lengkap ada di [docs/api.md](docs/api.md).
 ## Model dan keterbatasan
 
 - Dataset: PhiUSIIL, 235.370 baris setelah 425 duplikat dihapus.
-- Hasil pada subset berformat setara: F1 phishing 0,617, recall 0,523.
-- Model sangat sensitif pada awalan `www.`: `google.com` dinilai phishing, `www.google.com` aman.
-- Model bisa salah menandai URL asli yang punya path (misalnya `/login`).
+- Hasil pada subset berformat setara (model versi pertama): F1 phishing 0,617, recall 0,523. TODO: perbarui dengan angka model tanpa www.
+- Awalan `www.` dibuang dari URL sebelum fitur dihitung (model versi pertama salah menilai `google.com` sebagai phishing karena data latih hampir semua URL aslinya berawalan `www.`).
+- Model masih bisa salah untuk URL asli yang punya subdomain lain (`docs.python.org`), angka di path, atau path seperti `/login`.
 - Fitur hanya dari teks URL; website tidak dibuka.
 
 Penjelasan lengkap: [docs/analysisWorks.md](docs/analysisWorks.md), atau halaman **/about** di aplikasi.

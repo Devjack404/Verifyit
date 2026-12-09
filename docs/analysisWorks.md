@@ -26,7 +26,8 @@ Semua URL legitimate di dataset berbentuk `https://domain` tanpa path (`URLLengt
 - Ablasi (F1 phishing): 0,442 → 0,542 → 0,589 → **0,617**.
 
 ## Keterbatasan
-- **Sensitif pada "www."**: `google.com`, `github.com`, `wikipedia.org` dinilai phishing (~1,0), sedangkan `www.google.com` hanya 0,02 (uji 9 Des 2026). Kemungkinan sisa artefak format dataset. UI menampilkan peringatan untuk URL tanpa `www.`.
+- **Riwayat "www." (9 Des 2026):** model versi pertama menilai `google.com`, `github.com`, `wikipedia.org` sebagai phishing (~1,0), sedangkan `www.google.com` hanya 0,02. Penyebabnya fitur `jml_subdomain`: nilai 0 menyumbang +73 sampai +93 poin ke phishing. Perbaikan: `www.` dibuang dari URL sebelum fitur dihitung (di `features.py`, dan `main.py` menyamakan bentuk URL). Uji ulang 24 URL naik dari 17/24 menjadi 23/24.
+- **Sisa masalah:** subdomain selain `www` masih menaikkan risiko (`mail.google.com` 28%, `docs.python.org` 52%). Angka di path ikut menaikkan risiko. `www2.` dianggap subdomain biasa (85%). UI menampilkan peringatan untuk kedua kasus ini berdasarkan kontribusi SHAP.
 - URL asli yang punya path bisa salah ditandai phishing.
 - Hanya teks URL; website tidak dibuka (tanpa sertifikat, isi halaman, umur domain).
 - Recall 0,523: sekitar separuh URL phishing bisa lolos.

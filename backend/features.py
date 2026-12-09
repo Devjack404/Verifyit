@@ -1,3 +1,4 @@
+import re
 
 import math
 from collections import Counter
@@ -35,6 +36,7 @@ class PembuatFitur:
         return self
 
     def satu(self, url):
+        url = re.sub(r'^(https?://)www\.', r'\1', url.strip())
         e = tldextract.extract(url)
         nama = e.domain.lower()
         host = '.'.join(p for p in (e.subdomain, e.domain, e.suffix) if p)
