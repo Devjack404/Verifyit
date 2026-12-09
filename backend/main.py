@@ -4,7 +4,6 @@ Alur: URL -> 11 fitur -> RandomForest (peluang phishing) -> SHAP (alasan per fit
 Jalankan dari folder backend/:  uvicorn main:app --reload --port 8000
 """
 import ipaddress
-import re
 from contextlib import asynccontextmanager
 from urllib.parse import urlparse
 
@@ -63,11 +62,12 @@ def url_valid(url: str) -> bool:
 
 
 def normalkan(url: str) -> str:
-    """Samakan bentuk URL dengan data latih: ada skema, dan 'www.' di awal dibuang
-    (features.py hanya membuang 'www.' kalau ada http(s):// dan huruf kecil)."""
+    """Hanya merapikan input: huruf kecil dan tambah https:// kalau tidak ada skema.
+    Cara fitur dihitung (termasuk membuang 'www.') sepenuhnya urusan features.py."""
+    url = url.lower()
     if "//" not in url:
         url = "https://" + url
-    return re.sub(r"^(https?://)www\.", r"\1", url, flags=re.IGNORECASE)
+    return url
 
 
 def ambil_kelas_1(nilai):

@@ -36,8 +36,8 @@ export default function AboutPage() {
                         dihapus menjadi <b>235.370</b> baris. Modelnya Random Forest (100 pohon).
                     </p>
                     <p>
-                        Hasil pada subset data dengan format URL yang setara: <b>F1 phishing 0,617</b> dan{" "}
-                        <b>recall 0,523</b>. Artinya model baru menangkap sekitar separuh URL phishing, jadi
+                        Hasil pada subset data dengan format URL yang setara (split per domain, tanpa "www."):{" "}
+                        <b>F1 phishing 0,597</b> dan <b>recall 0,507</b>. Artinya model baru menangkap sekitar separuh URL phishing, jadi
                         jangan dianggap sempurna.
                     </p>
                     <p>
@@ -78,12 +78,12 @@ export default function AboutPage() {
                         <li>
                             <b>Awalan "www." diabaikan.</b> Model versi pertama sangat sensitif pada "www.":{" "}
                             <code>google.com</code> dinilai phishing (~100%) tetapi <code>www.google.com</code> hanya
-                            2%, karena data latih hampir semua URL aslinya berawalan "www.". Model sekarang
+                            2%, karena di data latih 100% URL aslinya berawalan "https://www." (phishing hanya 41,5%). Model sekarang
                             dilatih ulang dengan "www." dihapus dari semua URL, dan aplikasi juga menghapusnya
                             sebelum analisis.
                         </li>
                         <li>
-                            <b>Subdomain lain tetap berisiko salah:</b> situs asli dengan subdomain (misalnya{" "}
+                            <b>Subdomain selain "www" tetap berisiko salah:</b> situs asli dengan subdomain (misalnya{" "}
                             <code>mail.google.com</code> 28%, <code>docs.python.org</code> 52%) cenderung dinilai
                             lebih mencurigakan. Angka di path (misalnya <code>/3/</code>) juga menaikkan risiko.
                         </li>
@@ -95,7 +95,7 @@ export default function AboutPage() {
                             Model hanya membaca <b>teks URL</b>. Ia tidak membuka website, tidak memeriksa
                             sertifikat, isi halaman, atau umur domain.
                         </li>
-                        <li>Recall 0,523: sekitar separuh URL phishing bisa lolos tidak terdeteksi.</li>
+                        <li>Recall 0,507: sekitar separuh URL phishing bisa lolos tidak terdeteksi.</li>
                     </ul>
                     <p>Gunakan hasil sebagai bahan pertimbangan, bukan kepastian.</p>
                 </Section>

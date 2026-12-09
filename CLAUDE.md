@@ -153,9 +153,10 @@ uvicorn main:app --reload --port 8000
 - Dataset: **PhiUSIIL**, 235.795 baris; 425 duplikat dihapus → **235.370** baris.
 - Temuan penting (kebocoran format): semua URL legitimate di dataset berbentuk `https://domain` tanpa path (`URLLength - DomainLength == 7` pada 100% data legitimate). Model naif bisa mendapat skor ~0,99 hanya dari format URL, bukan dari isi yang sebenarnya.
 - Karena itu: data dibagi berdasarkan **domain** (grouped split), dan evaluasi dilakukan pada subset dengan format yang setara.
-- Hasil model final (11 fitur) pada subset format-setara: **F1 phishing 0,617**, **recall 0,523**.
-- Ablasi (F1 phishing): 0,442 → 0,542 → 0,589 → **0,617**.
-- Temuan uji (9 Des 2026), model versi pertama: sangat sensitif pada awalan `www.`. `https://google.com`, `github.com`, `wikipedia.org` dapat peluang phishing ~1,0, tetapi `https://www.google.com` hanya 0,02. Kemungkinan sisa artefak format dataset. **Sudah diperbaiki**: `features.py` kini membuang `www.` di awal URL dan model dilatih ulang (uji ulang 24 URL: 17/24 → 23/24). Sisa masalah: subdomain lain (`docs.`, `mail.`) dan angka di path masih menaikkan risiko; UI memberi peringatan berbasis SHAP. Angka F1/recall di atas adalah model versi pertama; TODO user: ganti dengan angka model tanpa www.
+- Hasil model final (11 fitur, **tanpa www**, split per domain) pada subset format-setara: **F1 phishing 0,597**, **recall 0,507**. Model versi pertama (dengan www): 0,617 / 0,523.
+- Ablasi (F1 phishing): 0,442 → 0,542 → 0,589 → 0,617 → **tanpa www: 0,597**.
+- Bukti kebocoran `www`: 100% URL legitimate berawalan `https://www.`, phishing hanya 41,5%.
+- Temuan uji (9 Des 2026), model versi pertama: sangat sensitif pada awalan `www.`. `https://google.com`, `github.com`, `wikipedia.org` dapat peluang phishing ~1,0, tetapi `https://www.google.com` hanya 0,02. Kemungkinan sisa artefak format dataset. **Sudah diperbaiki**: `features.py` kini membuang `www.` di awal URL dan model dilatih ulang (uji ulang 24 URL: 17/24 → 23/24). Sisa masalah: subdomain lain (`docs.`, `mail.`) dan angka di path masih menaikkan risiko; UI memberi peringatan berbasis SHAP. Penyama URL di `main.py` hanya merapikan input (huruf kecil, tambah `https://`); cara fitur dihitung tetap urusan `features.py`.
 - Keterbatasan jujur: model bisa salah menandai URL asli yang punya path sebagai phishing. Fitur hanya dari teks URL (tidak membuka website). Tampilkan ini di UI.
 
 ## 9. Daftar tugas berikutnya
