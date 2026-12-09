@@ -1,6 +1,7 @@
 import AnalysisSummarryContainer from "./AnalysisSummaryContainer";
 import AdviceContainer from "./AdviceContainer";
-import AnalysisIndicatorsContainer from "./AnalysisIndicatorsContainer";
+import ShapChart from "./ShapChart";
+import Notices from "./Notices";
 import UrlChecker from "./UrlChecker";
 import AboutSecurityContainer from "./AboutSecurityContainer";
 
@@ -25,16 +26,18 @@ export default function ResultPage ({hasil, dateTime}: ResultPageProps){
 
                 {/* Right Container */}
                 <div className="flex w-96 shrink-0">
-                    <AdviceContainer />
+                    <AdviceContainer hasil={hasil} />
                 </div>
 
             </div>
 
             {/* Analysis Indicator Container */}
 
+            <Notices hasil={hasil} />
+
             <h2 className="font-bold mt-15 text-2xl">Analysis Indicator</h2>
             <div className="text-left">
-                <AnalysisIndicatorsContainer />
+                <ShapChart hasil={hasil} />
             </div>
 
             <div>

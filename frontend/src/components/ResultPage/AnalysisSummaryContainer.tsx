@@ -17,10 +17,10 @@ export default function AnalysisSummarryContainer ({
             <DomainCard url={hasil.url} dateTime={dateTime}/>
 
             <div className="flex items-start gap-15 mt-10">
-                <TrustScoreCard />
+                <TrustScoreCard hasil={hasil} />
 
                 <div className="flex-1">
-                    <AnalysisSummarryCard />
+                    <AnalysisSummarryCard hasil={hasil} />
                 </div>
             </div>
         </div>

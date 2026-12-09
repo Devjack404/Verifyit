@@ -1,22 +1,27 @@
-### URL Analysis
+# Arsitektur
 
-Saat ini, VerifyIt menggunakan pendekatan berbasis **rule-based URL analysis** untuk melakukan pemeriksaan awal terhadap sebuah URL. Pendekatan ini dipilih karena relatif sederhana, ringan, dan efisien untuk tahap pengembangan awal.
+```text
+React (frontend/)  ──POST /api/analyze──▶  FastAPI (backend/main.py)
+                                              │
+                                              ├─ PembuatFitur.transform([url]) → 11 fitur
+                                              ├─ RandomForest.predict_proba    → peluang phishing (kelas 1)
+                                              └─ TreeExplainer.shap_values     → kontribusi tiap fitur
+```
 
-Pemeriksaan saat ini berfokus pada beberapa karakteristik dasar URL, seperti:
+## Backend (`backend/`)
+- `main.py`: server FastAPI. Model dan SHAP explainer dimuat **sekali** saat server start.
+- `features.py`: kelas `PembuatFitur`. Dibutuhkan saat `joblib.load` karena model menyimpan objek ini.
+- `model_final.joblib`: dict `{'model': RandomForestClassifier, 'pembuat': PembuatFitur}`. Tidak ada di git (lihat README).
+- Aplikasi **tidak pernah melatih ulang** model; hanya `transform` + `predict_proba`.
 
-* **Protocol** - memeriksa jenis protocol yang digunakan oleh URL.
-* **Domain** - memeriksa karakteristik dan tipe domain pada URL.
+## Frontend (`frontend/src/`)
+- `pages/`: `LandingPageAnalyze` (`/`), `AnalyzePage` (`/analyze`), `DisplayResultPage` (`/result`), `AboutPage` (`/about`).
+- `components/SearchBar/SearchBar.tsx`: memanggil API sekali, mengatur loading/error, lalu `navigate("/result", { state })`.
+- `components/ResultPage/`: menampilkan hasil (skor, label, grafik SHAP, peringatan "www", disclaimer).
+- `api/analyzeApi.tsx`: pemanggilan API, alamat dari `VITE_API_URL`.
+- `constants/featureNames.ts`: nama fitur yang mudah dipahami.
 
-Pendekatan ini digunakan sebagai baseline untuk sistem analisis VerifyIt. Namun, tingkat efektivitas dan kemampuan pendekatan tersebut dalam mendeteksi URL berbahaya masih perlu dievaluasi menggunakan data dan pengujian yang lebih komprehensif.
-
-### Future Development
-
-Pada tahap pengembangan berikutnya, VerifyIt direncanakan menggunakan pendekatan **Machine Learning** untuk meningkatkan kemampuan analisis URL.
-
-Salah satu metode yang dipertimbangkan adalah **Character N-grams**, yaitu metode yang merepresentasikan URL berdasarkan pola karakter yang terdapat di dalamnya. Representasi tersebut kemudian dapat digunakan sebagai fitur (*features*) untuk model Machine Learning dalam membedakan URL yang aman dan berbahaya.
-
-Dengan demikian, arsitektur analisis URL VerifyIt direncanakan berkembang secara bertahap:
-
-**Rule-based Analysis → Feature Extraction (Character N-grams) → Machine Learning Model**
-
-Pendekatan rule-based akan tetap menjadi baseline yang berguna untuk membandingkan performa pendekatan Machine Learning pada tahap pengembangan selanjutnya.
+## Alur data
+1. Pengguna mengetik URL di `SearchBar`, menekan Analyze.
+2. `analyzeUrl()` mengirim `POST /api/analyze`.
+3. Hasil dikirim ke `/result` lewat router state. Membuka `/result` tanpa data diarahkan ke `/analyze`.

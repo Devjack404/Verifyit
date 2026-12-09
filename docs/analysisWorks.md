@@ -1,62 +1,32 @@
-Arsitektur MVP :
+# Cara kerja analisis
 
-```
-                    User
-                      │
-                      ▼
-               POST /api/analyze
-                      │
-                      ▼
-              URL Normalization
-                      │
-          ┌───────────┴───────────┐
-          ▼                       ▼
-   Threat Intelligence       URL Analysis
-          │                       │
-          │                 ┌─────┴─────┐
-          │                 │           │
-          ▼                 ▼           ▼
-     PhishTank          URL Rules   Domain Info
-     URLhaus
-          │                 │           │
-          └───────────┬─────┴───────────┘
-                      ▼
-                Risk Scoring
-                      │
-                      ▼
-               Analysis Result
-                      │
-                      ▼
-                   Client
-```
+## Model
+- Random Forest (100 pohon, `random_state=42`), dilatih di Google Colab, disimpan di `model_final.joblib`.
+- Kelas 1 = phishing. SHAP menjelaskan kelas 1.
+- Dataset: **PhiUSIIL**, 235.795 baris; 425 duplikat dihapus → **235.370** baris.
 
+## 11 fitur (urutan tetap, semua dari teks URL)
+1. `panjang_domain`: panjang host
+2. `jml_subdomain`: jumlah subdomain
+3. `jml_angka`: jumlah digit di URL
+4. `jml_strip`: jumlah `-` di nama domain
+5. `kata_curiga`: 1 jika ada kata seperti login, secure, verify, bank
+6. `entropi`: keacakan nama domain
+7. `tld_langka`: 1 jika TLD bukan yang umum
+8. `rasio_vokal`: rasio huruf vokal
+9. `peluang_tld`: seberapa sering TLD muncul di URL aman (data latih)
+10. `laju_lanjut`: seberapa sering jenis karakter berganti
+11. `peluang_huruf`: kewajaran susunan huruf dibanding domain aman
 
-Berikut rangkuman untuk dokumentasimu:
+## Temuan kebocoran format
+Semua URL legitimate di dataset berbentuk `https://domain` tanpa path (`URLLength - DomainLength == 7` pada 100% data legitimate). Model naif bisa mendapat skor ~0,99 hanya dari format URL. Karena itu data dibagi berdasarkan **domain** (grouped split) dan evaluasi dilakukan pada subset berformat setara.
 
----
+## Hasil
+- Model final pada subset format-setara: **F1 phishing 0,617**, **recall 0,523**.
+- Ablasi (F1 phishing): 0,442 → 0,542 → 0,589 → **0,617**.
 
-## Ringkasan: Desain MVP VerifyIt (tanpa ML)
-
-**Prinsip utama:**
-Sistem menghasilkan **evidence + skor risiko**, bukan vonis langsung "SCAM"/"AMAN". Ini karena rule-based system selalu punya kemungkinan salah (false positive/negative), jadi lebih jujur kalau sistem bilang "berdasarkan sinyal X, Y, Z — risiko HIGH" daripada mengklaim kepastian.
-
-**Komponen MVP (5 bagian):**
-1. **URL Parser** — pecah URL jadi hostname, path, protocol, dll.
-2. **Rule Engine** — cek sinyal-sinyal mencurigakan (IP sebagai hostname, kata "login"/"verify", punycode, subdomain berlebihan, HTTP vs HTTPS, dll).
-4. **Threat Intelligence** — cek ke database luar: PhishTank (phishing) dan URLhaus (malware).
-4. **Risk Scoring** — jumlahkan bobot dari semua evidence yang ketemu → hasilkan skor & level (LOW/MEDIUM/HIGH/CRITICAL).
-5. **Explanation** — tampilkan alasan di balik skor (bukan cuma angka).
-
-**3 Koreksi penting dari ide awal:**
-1. **Weight/bobot jangan asal tebak.** Sinyal yang jarang salah (misal ketemu di database phishing resmi) → bobot tinggi. Sinyal yang sering false positive (misal cuma ada kata "login") → bobot rendah.
-2. **Perlu caching & rate limit handling.** PhishTank/URLhaus punya limit request — cache hasil analisis per URL (misal beberapa jam) supaya tidak cepat kena limit.
-3. **URL normalization perlu jelas.** `PayPal.com/Login` dan `paypal.com/login/` harus dianggap sama saat dicek/di-cache — normalisasi: lowercase host, hapus port default, handle trailing slash.
-
-**Urutan implementasi yang disarankan:**
-1. Definisikan skema evidence dulu (tipe data, severity) sebelum coding scoring
-2. Bangun rule engine sebagai fungsi-fungsi kecil terpisah (mudah di-test)
-3. Integrasikan API threat intelligence, dengan caching sejak awal
-4. Buat fungsi scoring terpisah dari fungsi fetching data
-5. Tes kasus ambigu (misal: domain baru tapi tanpa red flag lain — jangan langsung HIGH), bukan cuma kasus yang jelas
-
-**Yang belum perlu dibuat di MVP:** Machine Learning, microservices, Redis, Kubernetes, real-time crawling kompleks.
+## Keterbatasan
+- **Sensitif pada "www."**: `google.com`, `github.com`, `wikipedia.org` dinilai phishing (~1,0), sedangkan `www.google.com` hanya 0,02 (uji 9 Des 2026). Kemungkinan sisa artefak format dataset. UI menampilkan peringatan untuk URL tanpa `www.`.
+- URL asli yang punya path bisa salah ditandai phishing.
+- Hanya teks URL; website tidak dibuka (tanpa sertifikat, isi halaman, umur domain).
+- Recall 0,523: sekitar separuh URL phishing bisa lolos.

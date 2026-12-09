@@ -1,0 +1,105 @@
+import { Link } from "react-router-dom";
+import { FEATURE_INFO } from "../constants/featureNames";
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+    return (
+        <section className="mt-10 rounded-2xl bg-white p-8 shadow-md text-left">
+            <h2 className="text-2xl font-bold">{title}</h2>
+            <div className="mt-4 space-y-3 leading-7 text-gray-700">{children}</div>
+        </section>
+    );
+}
+
+export default function AboutPage() {
+    return (
+        <div className="flex flex-1 justify-center px-6 pb-20">
+            <div className="w-full max-w-4xl pt-16">
+                <h1 className="text-5xl font-bold text-center">Tentang VerifyIt XAI</h1>
+                <p className="mt-4 text-center text-gray-600">
+                    Pendeteksi URL phishing yang menjelaskan alasannya (XAI = Explainable AI). Dibuat untuk
+                    tugas mata kuliah Data Mining.
+                </p>
+
+                <Section title="Cara kerja singkat">
+                    <p>Anda memasukkan sebuah URL. Aplikasi lalu:</p>
+                    <ol className="list-decimal pl-6 space-y-1">
+                        <li>mengubah teks URL menjadi 11 angka (fitur),</li>
+                        <li>memasukkannya ke model <b>Random Forest</b> yang menghitung peluang URL itu phishing,</li>
+                        <li>memakai <b>SHAP</b> untuk menunjukkan fitur mana yang mendorong hasil ke phishing atau ke aman.</li>
+                    </ol>
+                    <p>Jika peluang phishing 50% atau lebih, URL dinilai phishing.</p>
+                </Section>
+
+                <Section title="Model dan dataset">
+                    <p>
+                        Model dilatih dengan dataset <b>PhiUSIIL</b>: 235.795 baris, setelah 425 duplikat
+                        dihapus menjadi <b>235.370</b> baris. Modelnya Random Forest (100 pohon).
+                    </p>
+                    <p>
+                        Hasil pada subset data dengan format URL yang setara: <b>F1 phishing 0,617</b> dan{" "}
+                        <b>recall 0,523</b>. Artinya model baru menangkap sekitar separuh URL phishing, jadi
+                        jangan dianggap sempurna.
+                    </p>
+                    <p>
+                        <b>Temuan penting (kebocoran format):</b> di dataset ini semua URL asli berbentuk{" "}
+                        <code>https://domain</code> tanpa path. Model naif bisa mendapat skor ~0,99 hanya dari
+                        bentuk URL, bukan dari isinya. Karena itu data dibagi berdasarkan <b>domain</b> (grouped
+                        split) dan evaluasi dilakukan pada subset berformat setara, sehingga skornya lebih jujur
+                        tetapi lebih rendah.
+                    </p>
+                </Section>
+
+                <Section title="11 fitur yang dibaca model">
+                    <p>Semua fitur dihitung dari teks URL saja:</p>
+                    <ul className="space-y-2">
+                        {Object.values(FEATURE_INFO).map((f) => (
+                            <li key={f.name}>
+                                <b>{f.name}</b>: <span className="text-gray-600">{f.hint}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </Section>
+
+                <Section title="Apa itu SHAP?">
+                    <p>
+                        SHAP membagi keputusan model menjadi kontribusi tiap fitur. Model mulai dari peluang
+                        phishing rata-rata (nilai dasar), lalu setiap fitur menambah atau mengurangi peluang itu.
+                        Jumlah nilai dasar dan semua kontribusi sama dengan peluang akhir.
+                    </p>
+                    <p>
+                        Pada grafik hasil, batang <span className="font-semibold text-red-600">merah</span>{" "}
+                        mendorong ke phishing dan batang <span className="font-semibold text-green-600">hijau</span>{" "}
+                        mendorong ke aman. Makin panjang batang, makin besar pengaruhnya pada URL itu.
+                    </p>
+                </Section>
+
+                <Section title="Keterbatasan (baca ini)">
+                    <ul className="list-disc pl-6 space-y-2">
+                        <li>
+                            <b>Sensitif pada awalan "www."</b>: dalam pengujian, <code>google.com</code>,{" "}
+                            <code>github.com</code>, dan <code>wikipedia.org</code> dinilai phishing (~100%),
+                            sedangkan <code>www.google.com</code> hanya 2%. Kemungkinan besar ini sisa pola data
+                            latih. Karena itu aplikasi menampilkan peringatan untuk URL tanpa "www.".
+                        </li>
+                        <li>
+                            Model bisa salah menandai <b>URL asli yang punya path</b> (misalnya{" "}
+                            <code>/login</code>) sebagai phishing, karena data URL asli di dataset tidak punya path.
+                        </li>
+                        <li>
+                            Model hanya membaca <b>teks URL</b>. Ia tidak membuka website, tidak memeriksa
+                            sertifikat, isi halaman, atau umur domain.
+                        </li>
+                        <li>Recall 0,523: sekitar separuh URL phishing bisa lolos tidak terdeteksi.</li>
+                    </ul>
+                    <p>Gunakan hasil sebagai bahan pertimbangan, bukan kepastian.</p>
+                </Section>
+
+                <div className="mt-10 text-center">
+                    <Link to="/analyze" className="inline-block rounded-lg bg-blue-800 px-8 py-3 text-white">
+                        Coba analisis URL
+                    </Link>
+                </div>
+            </div>
+        </div>
+    );
+}

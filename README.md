@@ -1,433 +1,92 @@
-# VerifyIt
+# VerifyIt XAI
 
-> Helping users understand the trustworthiness of websites and links through analysis and educational insights.
+Aplikasi web pendeteksi URL phishing yang **menjelaskan alasannya**. Dibuat untuk tugas mata kuliah Data Mining.
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Status](https://img.shields.io/badge/status-Development-orange)
-![Frontend](https://img.shields.io/badge/Frontend-React-61DAFB)
-![Backend](https://img.shields.io/badge/Backend-Node.js-339933)
+Pengguna memasukkan sebuah URL. Model Random Forest menghitung peluang URL itu phishing, lalu SHAP menunjukkan fitur mana yang mendorong hasilnya (XAI = Explainable AI).
 
----
+![Preview](./frontend/src/assets/Readme%20Images/VerifyIt%20Preview.png)
 
-# Overview
-
-![Logo](./frontend/src/assets/Readme%20Images/VerifyIt%20Preview.png)
-
-VerifyIt adalah aplikasi yang bertujuan membantu pengguna mengevaluasi tingkat kepercayaan suatu website atau tautan.
-
-Alih-alih hanya memberikan skor, VerifyIt juga berusaha menjelaskan alasan di balik hasil analisis dan memberikan edukasi agar pengguna dapat memahami indikator keamanan suatu website.
-
-> **Catatan:** Penjelasan ini merupakan gambaran umum berdasarkan deskripsi proyek. Detail implementasi akan diperbarui setelah analisis source code.
-
----
-
-# Problem Statement
-
-Banyak pengguna internet mengalami kesulitan membedakan website yang aman dan website yang berpotensi:
-
-- phishing
-- scam
-- malware
-- fake store
-- fake login page
-
-VerifyIt bertujuan membantu pengguna mengambil keputusan dengan lebih percaya diri melalui analisis yang mudah dipahami.
-
----
-
-# Target Users
-
-- Pengguna umum
-- Mahasiswa
-- Pekerja
-- UMKM
-- Developer
-- Tim keamanan internal
-
----
-
-# Features
-
-> Akan diperbarui sesuai source code.
-
-Contoh:
-
-- Website URL Analysis
-- Trust Score
-- Risk Indicators
-- AI Explanation (Rencana)
-- Educational Recommendations
-- History Analysis
-
----
-
-# Project Workflow
+## Cara kerja
 
 ```text
-User
-   │
+React (frontend/)
+   │  POST /api/analyze  { "url": "..." }
    ▼
-Input URL
-   │
-   ▼
-Frontend Validation
-   │
-   ▼
-Backend API
-   │
-   ▼
-Website Analysis
-   │
-   ▼
-Generate Result
-   │
-   ▼
-Display Score + Explanation
+FastAPI (backend/main.py)
+   ├─ features.PembuatFitur.transform → 11 fitur dari teks URL
+   ├─ RandomForest.predict_proba      → peluang phishing
+   └─ shap.TreeExplainer              → kontribusi tiap fitur
 ```
 
----
+## Tech stack
 
-# Architecture
+| Bagian | Teknologi |
+|---|---|
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS 4, React Router |
+| Backend | Python 3.12, FastAPI, Uvicorn |
+| Machine learning | scikit-learn 1.6.1 (Random Forest), SHAP 0.54.1, pandas, numpy, tldextract |
 
-```mermaid
-graph TD
+## Menjalankan di komputer sendiri
 
-A[User]
+### 1. Siapkan model
+File `backend/model_final.joblib` **tidak ada di GitHub** (ukurannya 124 MB). Salin dari Google Drive (`MyDrive/verifyit/model_final.joblib`) ke folder `backend/`. File `backend/features.py` sudah ada di repo.
 
-A --> B[React Frontend]
-
-B --> C[Express API]
-
-C --> D[Analysis Engine]
-
-D --> E[(Database)]
-
-C --> F[External APIs]
-```
-
----
-
-# Frontend Architecture
-
-Belum dapat dipastikan dari source code.
-
-Kemungkinan akan terdiri dari:
-
-- Pages
-- Components
-- Assets
-- Constants
-- Features
-
----
-
-# Backend Architecture
-
-Belum dapat dipastikan dari source code.
-
-Kemungkinan terdiri dari:
-
-- Routes
-- Controllers
-- Services
-- Middleware
-- Database 
-
----
-
-# Tech Stack
-
-| Technology | Purpose | Status |
-|------------|----------|---------|
-| React | UI | Digunakan |
-| TypeScript | Type Safety | Digunakan |
-| Vite | Build Tool | Digunakan |
-| Tailwind CSS | Styling | Digunakan |
-| Node.js | Runtime | Digunakan |
-| Express | Backend API | Sedang Dibuat |
-| Database | Storage | Belum Dibuat |
-
----
-
-# API Documentation
-
-## Website Analysis
-
-| Method | Endpoint | Description |
-|---------|----------|-------------|
-| POST | /api/analyze | Analyze URL |
-
----
-
-## User
-
-| Method | Endpoint | Description |
-|---------|----------|-------------|
-| GET | /api/profile | User Profile |
-
----
-
-> Endpoint di atas hanya contoh struktur dokumentasi.
-
----
-
-# API Flow
-
-```mermaid
-sequenceDiagram
-
-User->>Frontend: Submit URL
-
-Frontend->>Backend: POST /analyze
-
-Backend->>Analysis Engine
-
-Analysis Engine-->>Backend
-
-Backend-->>Frontend
-
-Frontend-->>User
-```
-
----
-
-# Authentication Flow
-
-```mermaid
-flowchart TD
-
-Login
-
-↓
-
-Validate
-
-↓
-
-Generate JWT
-
-↓
-
-Save Token
-
-↓
-
-Protected API
-
-↓
-
-Response
-```
-
----
-
-# Database
-
-Belum dibuat.
-
-Apabila project menggunakan database maka dokumentasi akan mencakup:
-
-- Schema
-- Relationships
-- Indexes
-- Constraints
-- ERD
-
----
-
-# Environment Variables
-
-```env
-PORT=
-
-DATABASE_URL=
-
-JWT_SECRET=
-
-API_KEY=
-```
-
-| Variable | Description |
-|------------|-------------|
-| PORT | Server Port |
-| DATABASE_URL | Database Connection |
-| JWT_SECRET | JWT Secret |
-| API_KEY | External Service |
-
----
-
-# Installation
-
-## Clone
+### 2. Backend
+Gunakan Python **3.12** (scikit-learn 1.6.1 belum mendukung Python 3.14).
 
 ```bash
-git clone https://github.com/Devjack404/Verifyit.git
+cd backend
+python3.12 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
 ```
+Dokumentasi API interaktif: http://localhost:8000/docs
 
-## Install
-
+### 3. Frontend
 ```bash
+cd frontend
+cp .env.example .env               # isi: VITE_API_URL=http://localhost:8000
 pnpm install
+pnpm dev
 ```
+Buka http://localhost:5173
 
-## Development
+## API
 
+| Method | Endpoint | Keterangan |
+|---|---|---|
+| GET | `/api/health` | Cek server hidup, mengembalikan `{"status":"OK"}` |
+| POST | `/api/analyze` | Analisis URL |
+
+Contoh:
 ```bash
-pnpm run dev
+curl -X POST http://localhost:8000/api/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"url":"https://www.google.com"}'
+```
+Detail lengkap ada di [docs/api.md](docs/api.md).
+
+## Model dan keterbatasan
+
+- Dataset: PhiUSIIL, 235.370 baris setelah 425 duplikat dihapus.
+- Hasil pada subset berformat setara: F1 phishing 0,617, recall 0,523.
+- Model sangat sensitif pada awalan `www.`: `google.com` dinilai phishing, `www.google.com` aman.
+- Model bisa salah menandai URL asli yang punya path (misalnya `/login`).
+- Fitur hanya dari teks URL; website tidak dibuka.
+
+Penjelasan lengkap: [docs/analysisWorks.md](docs/analysisWorks.md), atau halaman **/about** di aplikasi.
+
+## Struktur repo
+
+```text
+backend/    FastAPI + model (main.py, features.py, requirements.txt)
+frontend/   React + Vite
+docs/       Dokumentasi
 ```
 
-## Build
+## Di luar cakupan
+Database, login, riwayat analisis, Redis, Docker, dan integrasi PhishTank/URLhaus tidak dikerjakan.
 
-```bash
-pnpm run build (Belum Jadi)
-```
-
-## Production
-
-```bash
-pnpm run start (Belum Jadi)
-```
-
----
-
-# Deployment
-
-Contoh deployment:
-
-- Vercel
-- Railway
-- Render
-- Docker
-- VPS
-
----
-
-# Troubleshooting
-
-## pnpm install gagal
-
-Solusi:
-
-- Hapus node_modules
-- Hapus package-lock.json
-- Jalankan kembali pnpm install
-
----
-
-## Port sudah digunakan
-Backend  :
-```bash
-lsof -i :3000 
-```
-Frontend :
-```
-lsof -i :5173
-```
-
----
-
-## Database tidak dapat terkoneksi
-
-Periksa:
-
-- DATABASE_URL
-- Firewall
-- Port Database
-
----
-
-# FAQ
-
-## Bagaimana menjalankan project?
-
-Ikuti langkah pada bagian Installation.
-
----
-
-## Bagaimana mengubah endpoint?
-
-Lihat folder routes atau services.
-
----
-
-## Bagaimana menambah fitur baru?
-
-Gunakan branch baru kemudian buat Pull Request.
-
----
-
-# Contributing
-
-## Branch Naming
-
-```
-feature/login
-feature/dashboard
-
-fix/auth
-
-docs/readme
-```
-
----
-
-## Commit Convention
-
-```
-feat:
-
-fix:
-
-docs:
-
-style:
-
-refactor:
-
-test:
-
-chore:
-```
-
----
-
-## Pull Request Checklist
-
-- Code sudah berjalan
-- Tidak ada error lint
-- Dokumentasi diperbarui
-- Screenshot ditambahkan bila perlu
-
----
-
-# License
-
-MIT License
-
----
-
-# Author
-
+## Author
 Devjack404
-
----
-
-# Documentation Status
-
-| Section | Status |
-|----------|--------|
-| Overview | Draft |
-| Architecture | Draft |
-| API | Placeholder |
-| Database | Placeholder |
-| Deployment | Draft |
-| README | Draft |
-| Troubleshooting | Draft |
-
----
-
-# Notes
-
-Dokumentasi ini merupakan kerangka awal.
-
-Seluruh detail teknis akan diperbarui berdasarkan hasil analisis source code agar dokumentasi sesuai dengan implementasi sebenarnya tanpa membuat asumsi.
