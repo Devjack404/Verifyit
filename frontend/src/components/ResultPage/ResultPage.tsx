@@ -3,7 +3,6 @@ import AdviceContainer from "./AdviceContainer";
 import ShapChart from "./ShapChart";
 import Notices, { Disclaimer } from "./Notices";
 import UrlChecker from "./UrlChecker";
-import AboutSecurityContainer from "./AboutSecurityContainer";
 
 import type { AnalyzeResult } from "../../types/analyze";
 
@@ -12,11 +11,12 @@ type ResultPageProps = {
     dateTime : string;
 }
 
-// Urutan baca: skor dan ringkasan, peringatan, alasan (SHAP), catatan, lalu langkah berikutnya
+// Urutan baca: putusan dan skor, saran, peringatan, alasan (SHAP), catatan singkat, lalu cek URL lain.
+// (Tiga kartu "Pelajari lebih lanjut" diganti satu tautan di catatan, karena semuanya menuju halaman Tentang.)
 export default function ResultPage ({hasil, dateTime}: ResultPageProps){
     return (
-        <div className="w-full max-w-7xl space-y-8 pb-20 pt-10">
-            <div className="grid gap-8 lg:grid-cols-[1fr_22rem]">
+        <div className="w-full max-w-7xl space-y-5 pb-16 pt-4 sm:space-y-6 sm:pt-8">
+            <div className="grid gap-5 sm:gap-6 lg:grid-cols-[1fr_22rem]">
                 <AnalysisSummarryContainer hasil={hasil} dateTime={dateTime} />
                 <AdviceContainer hasil={hasil} />
             </div>
@@ -27,14 +27,7 @@ export default function ResultPage ({hasil, dateTime}: ResultPageProps){
 
             <Disclaimer />
 
-            <div className="pt-8">
-                <UrlChecker />
-            </div>
-
-            <section className="pt-8">
-                <h2 className="mb-6 text-2xl font-bold text-ink">Pelajari lebih lanjut</h2>
-                <AboutSecurityContainer />
-            </section>
+            <UrlChecker />
         </div>
     );
 }

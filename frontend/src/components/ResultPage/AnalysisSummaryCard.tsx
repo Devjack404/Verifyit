@@ -1,31 +1,33 @@
 import { persen } from "../../lib/format";
 import type { AnalyzeResult } from "../../types/analyze";
 import { featureName } from "../../constants/featureNames";
+import { tingkatHasil } from "../../lib/putusan";
 
+// Ringkasan dalam bahasa awam + 3 faktor utama
 export default function AnalysisSummarryCard({ hasil }: { hasil: AnalyzeResult }) {
     const phishing = hasil.label === "phishing";
+    const tingkat = tingkatHasil(hasil);
     // 3 fitur paling berpengaruh yang searah dengan keputusan model
     const alasan = hasil.shap
         .filter((s) => (phishing ? s.contribution > 0 : s.contribution < 0))
         .slice(0, 3)
         .map((s) => featureName(s.feature).toLowerCase().replace("tld", "TLD").replace(" url", " URL"));
 
-    return (
-        <>
-            <div>
-                <p className={`inline-block rounded-full px-4 py-1 text-base font-semibold ${phishing ? "bg-danger-tint text-danger" : "bg-safe-tint text-safe"}`}>
-                    {phishing ? "Phishing" : "Aman"}
-                </p>
-            </div>
+    const kalimat = {
+        phishing: <>Peluang phishing <b>{persen(hasil.probability)}</b>. Model cukup yakin ini situs tiruan.</>,
+        cek: (
+            <>
+                Peluang phishing <b>{persen(hasil.probability)}</b>, dekat batas 50%. Model menilainya{" "}
+                <b>{phishing ? "phishing" : "aman"}</b>, tapi tidak yakin.
+            </>
+        ),
+        aman: <>Peluang phishing <b>{persen(hasil.probability)}</b>. Tidak ada tanda kuat phishing.</>,
+    }[tingkat];
 
-            <div className="mt-4">
-                <h3 className="text-lg font-semibold">Ringkasan</h3>
-                <p className="mt-3 leading-7 text-ink-muted">
-                    Peluang phishing <b>{persen(hasil.probability)}</b>, jadi dinilai{" "}
-                    <b>{phishing ? "phishing" : "aman"}</b> (ambang 50%).
-                    {alasan.length > 0 && <> Faktor utama: {alasan.join(", ")}.</>}
-                </p>
-            </div>
-        </>
+    return (
+        <p className="leading-7 text-ink-muted">
+            {kalimat}
+            {alasan.length > 0 && <> Faktor utama: {alasan.join(", ")}.</>}
+        </p>
     );
 }

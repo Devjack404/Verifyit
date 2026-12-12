@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { angka } from "../../lib/format";
 import type { AnalyzeResult } from "../../types/analyze";
 
@@ -44,16 +45,15 @@ export default function Notices({ hasil }: { hasil: AnalyzeResult }) {
 }
 
 
-// Disclaimer ditaruh di bawah grafik supaya tidak memotong alur baca hasil
+// Catatan singkat di bawah grafik: cukup satu-dua baris, plus satu tautan ke halaman Tentang
 export function Disclaimer() {
     return (
-        <div className="rounded-2xl border border-line bg-surface p-5 text-[0.9375rem] leading-6 text-ink-muted">
-            <p className="font-semibold text-ink">Catatan penting</p>
-            <p className="mt-1 leading-7">
-                Ini perkiraan model dan bisa salah, terutama untuk URL dengan path (misalnya{" "}
-                <code>/login</code>) atau subdomain. Hanya teks URL yang dibaca, awalan &quot;www.&quot; diabaikan.
-            </p>
-            <p className="mt-2 leading-7">URL tidak disimpan dan tidak dibuka.</p>
-        </div>
+        <p className="text-sm leading-6 text-ink-subtle">
+            Ini perkiraan model dan bisa salah, terutama untuk URL dengan path (misalnya <code>/login</code>) atau
+            subdomain. Hanya teks URL yang dibaca, awalan &quot;www.&quot; diabaikan, dan URL tidak disimpan.{" "}
+            <Link to="/about" className="font-medium text-accent-text underline-offset-4 hover:underline">
+                Cara kerja, arti SHAP, dan kapan model bisa keliru
+            </Link>
+        </p>
     );
 }

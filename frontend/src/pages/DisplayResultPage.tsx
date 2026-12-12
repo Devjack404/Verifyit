@@ -10,7 +10,7 @@ export default function DisplayResultPage() {
   if (!hasil) return <Navigate to="/analyze" replace />;
 
   return (
-    <div className="flex flex-1 justify-center px-6">
+    <div className="flex flex-1 justify-center px-4 sm:px-6">
       <ResultPage hasil={hasil} dateTime={state.dateTimeAnalyze} />
     </div>
   );

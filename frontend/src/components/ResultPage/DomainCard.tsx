@@ -6,7 +6,7 @@ interface DomaincardProps{
     dateTime : string;
 }
 
-function ambilHost(url : string){
+export function ambilHost(url : string){
     try {
         return new URL(url.includes("//") ? url : "https://" + url).hostname;
     } catch {
@@ -14,8 +14,10 @@ function ambilHost(url : string){
     }
 }
 
+// Nama domain, URL lengkap, waktu analisis, dan tombol salin kecil (ikon saja).
 export default function DomainCard ({url, dateTime} : DomaincardProps){
     const [tersalin, setTersalin] = useState(false);
+    const host = ambilHost(url);
 
     const salin = async () => {
         try {
@@ -28,23 +30,24 @@ export default function DomainCard ({url, dateTime} : DomaincardProps){
     };
 
     return (
-        <div className="flex w-full flex-wrap items-start justify-between gap-4">
-            <div className="min-w-0">
-                <h1 className="text-2xl [overflow-wrap:anywhere] font-bold text-ink lg:text-3xl">{ambilHost(url)}</h1>
-                {url !== ambilHost(url) && (
-                    <p className="mt-1 text-sm text-ink-subtle [overflow-wrap:anywhere]">{url}</p>
-                )}
-                <p className="mt-1 text-sm text-ink-subtle">Dianalisis: {dateTime}</p>
+        <div className="min-w-0">
+            <div className="flex items-center gap-1">
+                <p className="min-w-0 text-lg font-semibold text-ink [overflow-wrap:anywhere]">{host}</p>
+                <button
+                    type="button"
+                    onClick={salin}
+                    aria-label={tersalin ? "URL disalin" : "Salin URL"}
+                    title={tersalin ? "URL disalin" : "Salin URL"}
+                    className="shrink-0 rounded-md p-1.5 text-ink-subtle hover:bg-surface-2 hover:text-ink"
+                >
+                    {tersalin ? <CheckIcon className="h-4 w-4 text-safe" /> : <CopyIcon className="h-4 w-4" />}
+                </button>
+                <span className="sr-only" aria-live="polite">{tersalin ? "URL disalin" : ""}</span>
             </div>
-
-            <button
-                type="button"
-                onClick={salin}
-                className="flex shrink-0 items-center gap-2 rounded-full border border-line px-5 py-2 text-sm text-ink-muted hover:bg-surface-2"
-            >
-                {tersalin ? <CheckIcon className="h-4 w-4 text-safe" /> : <CopyIcon className="h-4 w-4" />}
-                {tersalin ? "URL disalin" : "Salin URL"}
-            </button>
+            {url !== host && (
+                <p className="text-sm text-ink-subtle [overflow-wrap:anywhere]">{url}</p>
+            )}
+            <p className="text-sm text-ink-subtle">Dianalisis: {dateTime}</p>
         </div>
     )
 }

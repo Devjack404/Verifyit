@@ -151,3 +151,11 @@ export const InfoIcon = (p: IconProps) => (
     <path d="M12 8h.01" />
   </Base>
 );
+
+export const MenuIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M4 6h16" />
+    <path d="M4 12h16" />
+    <path d="M4 18h16" />
+  </Base>
+);

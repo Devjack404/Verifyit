@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "../../lib/utils";
 
@@ -10,6 +11,10 @@ const UKURAN = {
 
 export default function Logo({ size = "md" }: { size?: keyof typeof UKURAN }) {
   const u = UKURAN[size];
+  // id gradien harus unik: logo bisa muncul beberapa kali (navbar laptop, navbar HP, footer)
+  const id = useId();
+  const perisai = `perisai-${id}`;
+  const centang = `centang-${id}`;
   return (
     <Link to="/" aria-label="VerifyIt XAI, ke beranda" className="inline-flex items-center gap-2">
       <svg
@@ -20,11 +25,11 @@ export default function Logo({ size = "md" }: { size?: keyof typeof UKURAN }) {
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id="v-shield-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id={perisai} x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#2563eb" />
             <stop offset="100%" stopColor="#06b6d4" />
           </linearGradient>
-          <linearGradient id="v-check-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id={centang} x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#06b6d4" />
             <stop offset="100%" stopColor="#2563eb" />
           </linearGradient>
@@ -33,7 +38,7 @@ export default function Logo({ size = "md" }: { size?: keyof typeof UKURAN }) {
           {/* Perisai */}
           <path
             d="M40 8 C58 8 72 15 74 30 C74 54 40 76 40 76 C40 76 6 54 6 30 C8 15 22 8 40 8 Z"
-            stroke="url(#v-shield-grad)"
+            stroke={`url(#${perisai})`}
             strokeWidth="6.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -41,7 +46,7 @@ export default function Logo({ size = "md" }: { size?: keyof typeof UKURAN }) {
           {/* Centang */}
           <path
             d="M25 40 L35 51 L56 26"
-            stroke="url(#v-check-grad)"
+            stroke={`url(#${centang})`}
             strokeWidth="7"
             strokeLinecap="round"
             strokeLinejoin="round"

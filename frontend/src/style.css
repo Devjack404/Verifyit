@@ -3,6 +3,10 @@
    Hanya versi tegak dengan bobot 400–700; browser cukup mengunduh huruf Latin (~36 KB). */
 @import "@fontsource-variable/google-sans/wght.css";
 
+/* Aplikasi ini selalu bertema gelap. Varian dark: dibuat mengikuti class "dark" di <html>
+   (bukan pengaturan sistem), jadi komponen Aceternity yang memakai dark: selalu tampil gelap. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Aturan dasar ditaruh di @layer base supaya class Tailwind (misalnya outline-none)
    tetap bisa menimpanya. Tanpa layer, aturan ini selalu menang dan input jadi bergaris ganda. */
 @layer base {
@@ -60,6 +64,8 @@
   --color-warn-tint: #2a2109;   /* kotak peringatan */
   --color-warn-line: #713f12;
   --color-warn-soft: #fde68a;
+  --color-warn: #fbbf24;        /* teks/angka zona "Perlu dicek" */
+  --color-warn-bar: #f59e0b;    /* cincin zona "Perlu dicek" */
 }
 
 html {
