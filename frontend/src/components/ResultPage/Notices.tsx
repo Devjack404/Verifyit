@@ -14,8 +14,10 @@ export default function Notices({ hasil }: { hasil: AnalyzeResult }) {
     const peringatSubdomain = curiga && sub.nilai > 0 && sub.poin >= 10;
     const peringatAngka = curiga && angka.nilai > 0 && angka.poin >= 10;
 
+    if (!peringatSubdomain && !peringatAngka) return null;
+
     return (
-        <div className="mt-8 space-y-4 text-left">
+        <div className="space-y-4 text-left">
             {peringatSubdomain && (
                 <div className="rounded-2xl border border-yellow-300 bg-yellow-50 p-5 text-yellow-900">
                     <p className="font-semibold">Peringatan: subdomain ikut menaikkan risiko</p>
@@ -40,18 +42,25 @@ export default function Notices({ hasil }: { hasil: AnalyzeResult }) {
                 </div>
             )}
 
-            <div className="rounded-2xl bg-gray-200 p-5 text-gray-700">
-                <p className="font-semibold">Disclaimer</p>
-                <p className="mt-1 leading-7">
-                    Hasil ini hanyalah perkiraan model dan bisa salah, terutama untuk URL asli yang memiliki
-                    path (misalnya <code>/login</code>) atau subdomain. Model hanya membaca teks URL, tidak
-                    membuka websitenya. Awalan &quot;www.&quot; diabaikan saat analisis. Gunakan hasil ini sebagai
-                    bahan pertimbangan, bukan kepastian.
-                </p>
-                <p className="mt-2 leading-7">
-                    URL yang Anda masukkan <b>tidak disimpan</b> dan tidak dikunjungi.
-                </p>
-            </div>
+        </div>
+    );
+}
+
+
+// Disclaimer ditaruh di bawah grafik supaya tidak memotong alur baca hasil
+export function Disclaimer() {
+    return (
+        <div className="rounded-2xl border border-gray-200 bg-white p-5 text-sm text-gray-600">
+            <p className="font-semibold text-gray-800">Catatan penting</p>
+            <p className="mt-1 leading-7">
+                Hasil ini hanyalah perkiraan model dan bisa salah, terutama untuk URL asli yang memiliki
+                path (misalnya <code>/login</code>) atau subdomain. Model hanya membaca teks URL, tidak
+                membuka websitenya. Awalan &quot;www.&quot; diabaikan saat analisis. Gunakan hasil ini sebagai
+                bahan pertimbangan, bukan kepastian.
+            </p>
+            <p className="mt-2 leading-7">
+                URL yang Anda masukkan <b>tidak disimpan</b> dan tidak dikunjungi.
+            </p>
         </div>
     );
 }

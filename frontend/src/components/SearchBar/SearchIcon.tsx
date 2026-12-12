@@ -1,7 +1,7 @@
 export default function SearchIcon() {
   return (
     <svg
-      className="h-10 w-5 text-body"
+      className="h-5 w-5 shrink-0 text-gray-400"
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
       fill="none"

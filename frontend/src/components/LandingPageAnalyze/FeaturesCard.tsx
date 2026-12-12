@@ -9,7 +9,7 @@ export default function FeaturesCard({
 }: FeatureCardProps) {
     return (
         <article 
-            className={`rounded-2xl border border-gray-200 bg-wehite p-6 ${feature.gridClassName}`}>
+            className={`rounded-2xl border border-gray-200 bg-white p-6 ${feature.gridClassName}`}>
 
             <div 
                 className={`mb-4 flex h-10 w-10 items-center justify-center rounded-xl ${feature.iconClassName}`}

@@ -3,28 +3,17 @@ import FeaturesCard from "./FeaturesCard";
 
 export default function FeaturesSectionContainer () {
     return (
-        <section className="bg-[#f8f8ff] py-20">
+        <section className="bg-white py-20">
             <div className="mx-auto max-w-6xl px-6">
+                <h2 className="mb-12 text-center text-3xl font-bold text-gray-900">
+                    Apa yang dilakukan VerifyIt XAI
+                </h2>
 
-                <div className="mb-14 text-center">
-                    <span className="text-xs font-bold tracking-widest text-blue-600">
-                        CAPABILITIES
-                    </span>
-
-                    <h2 className="mt-3 text-3xl font-bold">
-                        Powerful analysis at your fingertips
-                    </h2>
-                </div>
-
-                <div className="grid grid-cols-6 gap-5">
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-6">
                     {features.map((feature) => (
-                        <FeaturesCard 
-                            key={feature.title}
-                            feature={feature}
-                        />
+                        <FeaturesCard key={feature.title} feature={feature} />
                     ))}
                 </div>
-
             </div>
         </section>
    )

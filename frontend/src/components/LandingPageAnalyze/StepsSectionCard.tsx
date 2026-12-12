@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import ShieldIcon from "../icons/ShieldIcon";
+import { ClipboardIcon, CpuIcon, ListCheckIcon } from "../icons/Icons";
 
 export interface StepsCardProps {
    icon : ReactNode,
@@ -9,17 +9,17 @@ export interface StepsCardProps {
 
 export const stepsCardData : StepsCardProps [] = [
     {
-        icon : <i className="fi fi-rr-paste text-blue-800"></i>,
-        title : "1. Paste a URL",
-        description : "Copy the website address you're curious about and paste it into our analyzer"
+        icon : <ClipboardIcon className="h-7 w-7 text-blue-800" />,
+        title : "1. Tempel URL",
+        description : "Salin alamat website yang Anda ragukan, lalu tempel di kotak analisis."
     },   {
-        icon : <i className="fi fi-rr-assessment text-blue-800"></i>,
-        title : "2. Verify",
-        description : "Our engine runs deep scans across global security databases and site metadata."
+        icon : <CpuIcon className="h-7 w-7 text-blue-800" />,
+        title : "2. Model menghitung",
+        description : "Teks URL diubah menjadi 11 angka, lalu model Random Forest menghitung peluang phishing."
     },   {
-        icon : <i className="fi fi-rr-task-checklist text-blue-800"></i>,
-        title : "3. Understand Result",
-        description : "Receive a comprehensive trust report that tells you exactly what to expect."
+        icon : <ListCheckIcon className="h-7 w-7 text-blue-800" />,
+        title : "3. Baca alasannya",
+        description : "Lihat persentase, ciri yang paling berpengaruh, dan saran keamanannya."
     },
 ]
 
@@ -51,7 +51,7 @@ export default function StepsSection() {
     <section className="px-6 py-16">
 
         <h2 className="text-center text-3xl font-bold text-gray-900">
-            Three steps to safety
+            Cara kerjanya
         </h2>
 
         {/* Cards */}

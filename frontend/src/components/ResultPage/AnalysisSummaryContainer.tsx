@@ -9,16 +9,13 @@ type AnalysisSummaryProps = {
     dateTime : string;
 }
 
-export default function AnalysisSummarryContainer ({
-    hasil, dateTime,
-    }: AnalysisSummaryProps){
+export default function AnalysisSummarryContainer ({ hasil, dateTime }: AnalysisSummaryProps){
     return (
-        <div className="w-full bg-gray-50 p-10 rounded-2xl ">
+        <div className="h-full w-full rounded-2xl bg-white p-6 shadow-sm lg:p-10">
             <DomainCard url={hasil.url} dateTime={dateTime}/>
 
-            <div className="flex items-start gap-15 mt-10">
+            <div className="mt-8 flex flex-col items-center gap-8 sm:flex-row sm:items-start">
                 <TrustScoreCard hasil={hasil} />
-
                 <div className="flex-1">
                     <AnalysisSummarryCard hasil={hasil} />
                 </div>

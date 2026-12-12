@@ -1,2 +1,22 @@
 @import "tailwindcss";
-@import url('https://cdn-uicons.flaticon.com/4.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css')
+
+/* Semua elemen yang bisa diklik memakai kursor tangan */
+button:not(:disabled),
+a,
+[role="button"],
+label {
+  cursor: pointer;
+}
+
+/* Garis fokus jelas untuk pengguna keyboard */
+:focus-visible {
+  outline: 2px solid #1e40af;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

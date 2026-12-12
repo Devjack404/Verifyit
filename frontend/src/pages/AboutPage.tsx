@@ -112,7 +112,7 @@ export default function AboutPage() {
                 </Section>
 
                 <div className="mt-10 text-center">
-                    <Link to="/analyze" className="inline-block rounded-lg bg-blue-800 px-8 py-3 text-white">
+                    <Link to="/analyze" className="inline-block rounded-lg bg-blue-800 px-8 py-3 font-medium text-white hover:bg-blue-700">
                         Coba analisis URL
                     </Link>
                 </div>

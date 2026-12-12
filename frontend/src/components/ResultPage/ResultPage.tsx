@@ -1,7 +1,7 @@
 import AnalysisSummarryContainer from "./AnalysisSummaryContainer";
 import AdviceContainer from "./AdviceContainer";
 import ShapChart from "./ShapChart";
-import Notices from "./Notices";
+import Notices, { Disclaimer } from "./Notices";
 import UrlChecker from "./UrlChecker";
 import AboutSecurityContainer from "./AboutSecurityContainer";
 
@@ -12,42 +12,29 @@ type ResultPageProps = {
     dateTime : string;
 }
 
-
+// Urutan baca: skor dan ringkasan, peringatan, alasan (SHAP), catatan, lalu langkah berikutnya
 export default function ResultPage ({hasil, dateTime}: ResultPageProps){
     return (
-        <div className="w-full max-w-7xl">
-            {/* Analysis Summary Container */}
-            <div className="w-full gap-10 flex pt-10 items-stretch">
-
-                {/* left container  */}
-                <div className="flex-1">
-                    <AnalysisSummarryContainer hasil={hasil} dateTime={dateTime} />
-                </div>
-
-                {/* Right Container */}
-                <div className="flex w-96 shrink-0">
-                    <AdviceContainer hasil={hasil} />
-                </div>
-
+        <div className="w-full max-w-7xl space-y-8 pb-20 pt-10">
+            <div className="grid gap-8 lg:grid-cols-[1fr_22rem]">
+                <AnalysisSummarryContainer hasil={hasil} dateTime={dateTime} />
+                <AdviceContainer hasil={hasil} />
             </div>
-
-            {/* Analysis Indicator Container */}
 
             <Notices hasil={hasil} />
 
-            <h2 className="font-bold mt-15 text-2xl">Analysis Indicator</h2>
-            <div className="text-left">
-                <ShapChart hasil={hasil} />
+            <ShapChart hasil={hasil} />
+
+            <Disclaimer />
+
+            <div className="pt-8">
+                <UrlChecker />
             </div>
 
-            <div>
-                <UrlChecker /> 
-            </div>
-            
-            <h2 className="mt-20 font-bold text-2xl">Learn More About Security</h2>
-            <div className="mt-10">
-                <AboutSecurityContainer />     
-            </div>        
+            <section className="pt-8">
+                <h2 className="mb-6 text-2xl font-bold text-gray-900">Pelajari lebih lanjut</h2>
+                <AboutSecurityContainer />
+            </section>
         </div>
     );
 }

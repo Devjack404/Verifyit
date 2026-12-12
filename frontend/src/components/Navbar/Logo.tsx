@@ -2,13 +2,14 @@ import { Link } from "react-router-dom";
 
 export default function Logo() {
   return (
-    <Link to="/" aria-label="VerifyIt home" className="inline-flex">
+    <Link to="/" aria-label="VerifyIt XAI, ke beranda" className="inline-flex">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 380 90"
         className="h-10 w-auto"
         fill="none"
         role="img"
+        aria-hidden="true"
       >
         <defs>
           <linearGradient
@@ -73,10 +74,8 @@ export default function Logo() {
         >
           Verify
           <tspan fill="#2563eb">It</tspan>
+          <tspan fill="#64748b" fontWeight="700" fontSize="34" dx="12">XAI</tspan>
         </text>
-
-        {/* Trust Status Dot */}
-        <circle cx="330" cy="30" r="4" fill="#06b6d4" />
       </svg>
     </Link>
   );

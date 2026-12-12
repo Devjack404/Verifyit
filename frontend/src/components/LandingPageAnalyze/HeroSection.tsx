@@ -1,36 +1,31 @@
 import SearchBar from "../SearchBar/SearchBar"
+import HeroIllustration from "./HeroIllustration"
 
 export default function HeroSection () {
     return (
-        <section className="bg-gray-50 p-10">
-            <div className="flex flex-row items-center justify-between gap-10">
+        <section className="bg-gray-50 px-6 py-14 lg:py-20">
+            <div className="mx-auto flex max-w-6xl flex-col items-center gap-12 lg:flex-row">
 
-                {/* LEFT CONTENT */}
                 <div className="flex-1">
-                    <h1 className="font-bold text-4xl">Verify Website trust with VerfyIt</h1>
-                    <p className="mt-4 text-lg text-gray-600">
-                        Don't let deceptive websites compromise your security. Our AI-
-                        driven engine provides instant clarity on site safety, transparency,
-                        and reputation.
+                    <h1 className="text-4xl font-bold leading-tight text-gray-900 lg:text-5xl">
+                        Cek URL phishing, lengkap dengan alasannya
+                    </h1>
+                    <p className="mt-5 max-w-xl text-lg leading-8 text-gray-600">
+                        VerifyIt XAI menebak apakah sebuah URL phishing dari teks alamatnya saja, lalu
+                        menunjukkan ciri mana yang membuat model curiga.
                     </p>
 
-                    <div className="mt-6">
+                    <div className="mt-8">
                         <SearchBar />
                     </div>
+                    <p className="mt-3 text-sm text-gray-500">
+                        URL tidak disimpan dan websitenya tidak dibuka.
+                    </p>
                 </div>
 
-
-                {/* RIGTH IMAGE  */}
-                <div className="flex-1">
-                    <img 
-                        src="https://i.pinimg.com/1200x/81/5e/06/815e06f77247d1c8fc341ba3b8552cfc.jpg" 
-                        alt="Web Analyze Ilustration"
-                        className="w-full rounded-2xl"
-                    >
-                    </img>       
-                    
-                </div> 
-                
+                <div className="w-full max-w-md flex-1">
+                    <HeroIllustration />
+                </div>
             </div>
        </section>
   )

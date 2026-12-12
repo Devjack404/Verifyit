@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import ShieldIcon from "../icons/ShieldIcon";
+import { AdviceIcon, BarsIcon, BookIcon, GaugeIcon, LinkIcon } from "../icons/Icons";
 
 export interface FeatureProps {
     title : string;
@@ -9,45 +9,46 @@ export interface FeatureProps {
     gridClassName : string;
 }
 
+// Isi disesuaikan dengan kemampuan model yang sebenarnya (lihat CLAUDE.md bagian 8).
 export const features : FeatureProps[] =  [
     {
-        title : "Website Verification",
-        description : 
-            "Advanced SSL check, domain age verification, and ownership transparency audits to ensure you're visiting the real thing.",
-        icon : <ShieldIcon />,
-        iconClassName : "bg-blue-100 text-blue-600",
-        gridClassName : "md:col-span-3",
-    },
-    {
-        title : "TrustScore",
-        description : 
-            "A clear 0-100 score based on 15+ security signals, giving you an instant verdict on any digital entity.",
-        icon : <i className="fi fi-rr-chart-histogram"></i>,
-        iconClassName : "bg-green-100 text-green-600",
-        gridClassName : "md:col-span-3",
-    },
-    {
-        title : "Transparent Analysis",
+        title : "Cukup dari teks URL",
         description :
-            "We don't just say 'unsafe'. We show you exactly why, from expired certificates to flagged scripts.",
-        icon : <i className="fi fi-rr-eye"></i>,
-        iconClassName : "bg-orange-100 text-orange-600",
+            "Model membaca 11 ciri dari teks alamat, misalnya panjang domain, tanda strip, dan akhiran domain. Website tidak dibuka sama sekali.",
+        icon : <LinkIcon />,
+        iconClassName : "bg-blue-100 text-blue-700",
+        gridClassName : "md:col-span-3",
+    },
+    {
+        title : "Peluang phishing",
+        description :
+            "Hasilnya berupa persentase 0 sampai 100%. Jika 50% atau lebih, URL dinilai phishing.",
+        icon : <GaugeIcon />,
+        iconClassName : "bg-blue-100 text-blue-700",
+        gridClassName : "md:col-span-3",
+    },
+    {
+        title : "Alasan yang terlihat",
+        description :
+            "Grafik SHAP menunjukkan ciri mana yang mendorong hasil ke phishing dan mana yang ke aman.",
+        icon : <BarsIcon />,
+        iconClassName : "bg-blue-100 text-blue-700",
         gridClassName : "md:col-span-2",
     },
     {
-        title : "Actionable Advice",
+        title : "Saran langkah berikutnya",
         description :
-            "Get clear next steps: whether to proceed with caution or immediately leave the site for your safety.",
-        icon : <i className="fi fi-rr-social-network"></i>,
-        iconClassName:"bg-blue-100 text-blue-600",
-        gridClassName : "md:col-span-2"
+            "Setiap hasil disertai saran singkat tentang apa yang sebaiknya Anda lakukan.",
+        icon : <AdviceIcon />,
+        iconClassName : "bg-blue-100 text-blue-700",
+        gridClassName : "md:col-span-2",
     },
     {
-        title : "Security Literacy",
+        title : "Terbuka soal keterbatasan",
         description :
-            "Learn as you browse. Our tool explains security jargon in simple English, making you a smarter netizen.",
-        icon : <i className="fi fi-rr-book-bookmark"></i>,
-        iconClassName:"bg-orange-100 text-orange-900",
-        gridClassName : "md:col-span-2"
-    }
+            "Halaman Tentang menjelaskan kapan model sering keliru, misalnya untuk subdomain dan URL yang punya path.",
+        icon : <BookIcon />,
+        iconClassName : "bg-blue-100 text-blue-700",
+        gridClassName : "md:col-span-2",
+    },
 ];

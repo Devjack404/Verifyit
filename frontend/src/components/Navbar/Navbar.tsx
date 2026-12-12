@@ -7,10 +7,10 @@ import NavLinks from "./NavLinks";
 export default function Navbar(){
     return (
         <nav className="sticky top-0 z-50 border-b border-gray-200 bg-white">
-            <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-8">
+            <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-8">
                 <Logo />
 
-                <div className="flex items-center gap-10">
+                <div className="flex items-center gap-6 sm:gap-10">
                     <NavLinks />
                     <NavActions />
                 </div>

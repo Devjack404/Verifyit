@@ -1,16 +1,16 @@
 type AnalyzeButtonProps = {
-  onClick: () => void;
   loading: boolean;
 };
 
-export default function AnalyzeButton({ onClick, loading }: AnalyzeButtonProps) {
+// Tombol kirim form: bisa diklik atau dipicu tombol Enter
+export default function AnalyzeButton({ loading }: AnalyzeButtonProps) {
   return (
     <button
-      onClick={onClick}
+      type="submit"
       disabled={loading}
-      className="bg-blue-800 py-3 px-8 rounded-lg text-white disabled:opacity-60 disabled:cursor-wait"
+      className="shrink-0 rounded-lg bg-blue-800 px-6 py-3 font-medium text-white hover:bg-blue-700 disabled:cursor-wait disabled:opacity-60"
     >
-      {loading ? "Menganalisis..." : "Analyze"}
+      {loading ? "Menganalisis..." : "Analisis"}
     </button>
   );
 }
