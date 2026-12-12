@@ -48,6 +48,9 @@ export default function Notices({ hasil }: { hasil: AnalyzeResult }) {
                     membuka websitenya. Awalan &quot;www.&quot; diabaikan saat analisis. Gunakan hasil ini sebagai
                     bahan pertimbangan, bukan kepastian.
                 </p>
+                <p className="mt-2 leading-7">
+                    URL yang Anda masukkan <b>tidak disimpan</b> dan tidak dikunjungi.
+                </p>
             </div>
         </div>
     );

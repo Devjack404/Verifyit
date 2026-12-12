@@ -14,6 +14,11 @@ export default function analyzePage(){
                 <div className="mt-15">
                   <SearchBar />
                 </div>
+
+                <p className="mt-4 max-w-2xl text-center text-sm text-gray-500">
+                  🔒 URL yang Anda masukkan <b>tidak disimpan</b> dan <b>tidak dikunjungi</b>. Aplikasi
+                  hanya membaca teks URL untuk menghitung hasilnya.
+                </p>
             </main>
         </div>
     );

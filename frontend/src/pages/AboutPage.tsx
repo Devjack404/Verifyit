@@ -36,9 +36,9 @@ export default function AboutPage() {
                         dihapus menjadi <b>235.370</b> baris. Modelnya Random Forest (100 pohon).
                     </p>
                     <p>
-                        Hasil pada subset data dengan format URL yang setara (split per domain, tanpa "www."):{" "}
-                        <b>F1 phishing 0,597</b> dan <b>recall 0,507</b>. Artinya model baru menangkap sekitar separuh URL phishing, jadi
-                        jangan dianggap sempurna.
+                        Hasil pada subset data dengan format URL yang setara (split per domain, tanpa "www.", rata-rata 5 percobaan
+                        acak, ambang 0,5): <b>F1 phishing 0,518 ± 0,021</b> dan <b>recall 0,427</b>. Artinya model baru
+                        menangkap sekitar 4 dari 10 URL phishing, jadi jangan dianggap sempurna.
                     </p>
                     <p>
                         <b>Temuan penting (kebocoran format):</b> di dataset ini semua URL asli berbentuk{" "}
@@ -73,6 +73,13 @@ export default function AboutPage() {
                     </p>
                 </Section>
 
+                <Section title="Privasi">
+                    <p>
+                        URL yang Anda masukkan <b>tidak disimpan</b> dan <b>tidak dikunjungi</b>. Server hanya menghitung
+                        hasilnya lalu mengirimkannya kembali ke layar Anda.
+                    </p>
+                </Section>
+
                 <Section title="Keterbatasan (baca ini)">
                     <ul className="list-disc pl-6 space-y-2">
                         <li>
@@ -95,7 +102,11 @@ export default function AboutPage() {
                             Model hanya membaca <b>teks URL</b>. Ia tidak membuka website, tidak memeriksa
                             sertifikat, isi halaman, atau umur domain.
                         </li>
-                        <li>Recall 0,507: sekitar separuh URL phishing bisa lolos tidak terdeteksi.</li>
+                        <li>Recall 0,427: lebih dari separuh URL phishing bisa lolos tidak terdeteksi.</li>
+                        <li>
+                            Model sangat memperhatikan <b>akhiran domain (TLD)</b>. Situs asli dengan akhiran yang jarang
+                            dipakai di data latih (misalnya <code>.xyz</code>) bisa salah dinilai phishing.
+                        </li>
                     </ul>
                     <p>Gunakan hasil sebagai bahan pertimbangan, bukan kepastian.</p>
                 </Section>
