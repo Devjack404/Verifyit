@@ -12,14 +12,14 @@ export default function AnalysisSummarryCard({ hasil }: { hasil: AnalyzeResult }
     return (
         <>
             <div>
-                <p className={`inline-block rounded-full px-4 py-1 text-base font-semibold ${phishing ? "bg-red-100 text-red-700" : "bg-green-100 text-green-700"}`}>
+                <p className={`inline-block rounded-full px-4 py-1 text-base font-semibold ${phishing ? "bg-danger-tint text-danger" : "bg-safe-tint text-safe"}`}>
                     {phishing ? "Phishing" : "Aman"}
                 </p>
             </div>
 
             <div className="mt-4">
                 <h3 className="text-lg font-semibold">Ringkasan Analisis</h3>
-                <p className="mt-3 leading-7 text-gray-600">
+                <p className="mt-3 leading-7 text-ink-muted">
                     Model memperkirakan peluang URL ini phishing sebesar{" "}
                     <b>{(hasil.probability * 100).toFixed(1)}%</b>, sehingga dinilai{" "}
                     <b>{phishing ? "phishing" : "aman"}</b> (ambang 50%).

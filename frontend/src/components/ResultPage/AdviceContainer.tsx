@@ -18,11 +18,11 @@ export default function AdviceContainer({ hasil }: { hasil: AnalyzeResult }) {
   return (
     <aside
       className={`flex h-full w-full flex-col rounded-2xl border-l-4 p-8 ${
-        phishing ? "border-red-600 bg-red-50 text-red-950" : "border-green-600 bg-green-50 text-green-950"
+        phishing ? "border-danger-bar bg-danger-tint text-danger-soft" : "border-safe-bar bg-safe-tint text-safe-soft"
       }`}
     >
       <div className="flex items-center gap-3">
-        {phishing ? <AlertIcon className="h-6 w-6 text-red-700" /> : <CheckIcon className="h-6 w-6 text-green-700" />}
+        {phishing ? <AlertIcon className="h-6 w-6 text-danger" /> : <CheckIcon className="h-6 w-6 text-safe" />}
         <h2 className="text-xl font-bold">Saran keamanan</h2>
       </div>
 

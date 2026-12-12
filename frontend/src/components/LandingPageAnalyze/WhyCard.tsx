@@ -42,30 +42,30 @@ export default function WhyCard () {
     return (
         <section className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-6 py-20 lg:grid-cols-2">
             <div>
-                <h2 className="text-3xl font-bold text-gray-900">Dibuat agar mudah dipercaya</h2>
+                <h2 className="text-3xl font-bold text-ink">Dibuat agar mudah dipercaya</h2>
 
                 <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
                     {WhyCardData.map((card) => (
-                        <div key={card.title} className="rounded-2xl bg-gray-100 p-6">
-                            <div className="mb-4 text-blue-800">{card.icon}</div>
-                            <h3 className="text-lg font-semibold text-gray-900">{card.title}</h3>
-                            <p className="mt-2 leading-relaxed text-gray-600">{card.description}</p>
+                        <div key={card.title} className="rounded-2xl bg-surface-2 p-6">
+                            <div className="mb-4 text-accent-text">{card.icon}</div>
+                            <h3 className="text-lg font-semibold text-ink">{card.title}</h3>
+                            <p className="mt-2 leading-relaxed text-ink-muted">{card.description}</p>
                         </div>
                     ))}
                 </div>
             </div>
 
-            <div className="rounded-2xl border border-gray-200 p-8">
-                <h3 className="text-xl font-semibold text-gray-900">Model dalam angka</h3>
+            <div className="rounded-2xl border border-line p-8">
+                <h3 className="text-xl font-semibold text-ink">Model dalam angka</h3>
                 <dl className="mt-6 grid grid-cols-2 gap-6">
                     {FAKTA.map((f) => (
                         <div key={f.label}>
-                            <dt className="text-3xl font-bold text-blue-800">{f.angka}</dt>
-                            <dd className="mt-1 text-sm leading-6 text-gray-600">{f.label}</dd>
+                            <dt className="text-3xl font-bold text-accent-text">{f.angka}</dt>
+                            <dd className="mt-1 text-sm leading-6 text-ink-muted">{f.label}</dd>
                         </div>
                     ))}
                 </dl>
-                <p className="mt-6 text-sm leading-6 text-gray-500">
+                <p className="mt-6 text-sm leading-6 text-ink-subtle">
                     Skor ini sengaja diukur dengan cara yang ketat supaya jujur. Model masih bisa keliru,
                     jadi baca juga bagian keterbatasan di halaman Tentang.
                 </p>

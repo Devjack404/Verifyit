@@ -14,7 +14,7 @@ export default function NavLinks() {
             to={l.to}
             end
             className={({ isActive }) =>
-              isActive ? "font-semibold text-blue-800" : "text-gray-700 hover:text-blue-800"
+              isActive ? "font-semibold text-accent-text" : "text-ink-muted hover:text-accent-text"
             }
           >
             {l.label}

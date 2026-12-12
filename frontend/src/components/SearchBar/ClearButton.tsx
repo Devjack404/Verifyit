@@ -11,7 +11,7 @@ export default function ClearButton ({onClick}: ClearButtonProps) {
             onClick={onClick}
             aria-label="Hapus URL"
             title="Hapus URL"
-            className="shrink-0 rounded-full p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-800"
+            className="shrink-0 rounded-full p-2 text-ink-subtle hover:bg-surface-2 hover:text-ink"
         >
             <XIcon className="h-4 w-4" />
         </button>

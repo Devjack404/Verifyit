@@ -16,7 +16,7 @@ export default function SearchInput({ value, onChange, }: SearchInputProps) {
         value={value}
         placeholder="https://contoh.com"
         onChange={(e) => onChange(e.target.value)}
-        className="min-w-0 flex-1 bg-transparent py-2 outline-none"
+        className="min-w-0 flex-1 bg-transparent py-2 text-ink outline-none placeholder:text-ink-subtle"
       />
     </>
   );

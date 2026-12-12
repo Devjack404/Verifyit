@@ -11,7 +11,7 @@ type AnalysisSummaryProps = {
 
 export default function AnalysisSummarryContainer ({ hasil, dateTime }: AnalysisSummaryProps){
     return (
-        <div className="h-full w-full rounded-2xl bg-white p-6 shadow-sm lg:p-10">
+        <div className="h-full w-full rounded-2xl bg-surface p-6 border border-line lg:p-10">
             <DomainCard url={hasil.url} dateTime={dateTime}/>
 
             <div className="mt-8 flex flex-col items-center gap-8 sm:flex-row sm:items-start">

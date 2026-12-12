@@ -3,9 +3,9 @@ import FeaturesCard from "./FeaturesCard";
 
 export default function FeaturesSectionContainer () {
     return (
-        <section className="bg-white py-20">
+        <section className="py-20">
             <div className="mx-auto max-w-6xl px-6">
-                <h2 className="mb-12 text-center text-3xl font-bold text-gray-900">
+                <h2 className="mb-12 text-center text-3xl font-bold text-ink">
                     Apa yang dilakukan VerifyIt XAI
                 </h2>
 

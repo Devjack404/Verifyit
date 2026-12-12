@@ -3,7 +3,7 @@ import CTACard from "./CTACard";
 
 export default function WhyContainer () {
     return (
-        <div className="bg-white ">
+        <div>
             <WhyCard />  
             <CTACard />      
         </div>

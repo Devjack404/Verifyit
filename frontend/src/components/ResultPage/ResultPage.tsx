@@ -32,7 +32,7 @@ export default function ResultPage ({hasil, dateTime}: ResultPageProps){
             </div>
 
             <section className="pt-8">
-                <h2 className="mb-6 text-2xl font-bold text-gray-900">Pelajari lebih lanjut</h2>
+                <h2 className="mb-6 text-2xl font-bold text-ink">Pelajari lebih lanjut</h2>
                 <AboutSecurityContainer />
             </section>
         </div>

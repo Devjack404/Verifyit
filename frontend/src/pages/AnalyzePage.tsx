@@ -10,9 +10,9 @@ const CONTOH_URL = [
 export default function AnalyzePage() {
   return (
     <div className="flex flex-1 flex-col items-center px-6 pb-24 pt-20">
-      <h1 className="text-center text-4xl font-bold text-gray-900 lg:text-5xl">Analisis URL</h1>
+      <h1 className="text-center text-4xl font-bold text-ink lg:text-5xl">Analisis URL</h1>
 
-      <p className="mt-4 max-w-2xl text-center text-lg leading-8 text-gray-600">
+      <p className="mt-4 max-w-2xl text-center text-lg leading-8 text-ink-muted">
         Tempel alamat website yang Anda ragukan. Model akan menghitung peluang phishing dan
         menunjukkan alasannya.
       </p>
@@ -21,7 +21,7 @@ export default function AnalyzePage() {
         <SearchBar examples={CONTOH_URL} />
       </div>
 
-      <p className="mt-8 max-w-2xl text-center text-sm text-gray-500">
+      <p className="mt-8 max-w-2xl text-center text-sm text-ink-subtle">
         URL yang Anda masukkan <b>tidak disimpan</b> dan <b>tidak dikunjungi</b>. Aplikasi hanya
         membaca teks URL untuk menghitung hasilnya.
       </p>

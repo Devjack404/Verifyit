@@ -69,12 +69,12 @@ export default function Logo() {
           fontFamily="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif"
           fontWeight="800"
           fontSize="40"
-          fill="#0f172a"
+          fill="#f4f4f5"
           letterSpacing="-1"
         >
           Verify
-          <tspan fill="#2563eb">It</tspan>
-          <tspan fill="#64748b" fontWeight="700" fontSize="34" dx="12">XAI</tspan>
+          <tspan fill="#60a5fa">It</tspan>
+          <tspan fill="#a1a1aa" fontWeight="700" fontSize="34" dx="12">XAI</tspan>
         </text>
       </svg>
     </Link>

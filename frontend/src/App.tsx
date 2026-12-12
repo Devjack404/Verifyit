@@ -23,7 +23,7 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <ReactQueryDevtools initialIsOpen={false} />
-      <div className="flex flex-1 flex-col bg-gray-100 min-h-screen ">
+      <div className="flex flex-1 flex-col bg-bg text-ink min-h-screen ">
         <Navbar />
 
         <main className="flex-1 ">

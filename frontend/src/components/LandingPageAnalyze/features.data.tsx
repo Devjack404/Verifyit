@@ -16,7 +16,7 @@ export const features : FeatureProps[] =  [
         description :
             "Model membaca 11 ciri dari teks alamat, misalnya panjang domain, tanda strip, dan akhiran domain. Website tidak dibuka sama sekali.",
         icon : <LinkIcon />,
-        iconClassName : "bg-blue-100 text-blue-700",
+        iconClassName : "bg-surface-2 text-accent-text",
         gridClassName : "md:col-span-3",
     },
     {
@@ -24,7 +24,7 @@ export const features : FeatureProps[] =  [
         description :
             "Hasilnya berupa persentase 0 sampai 100%. Jika 50% atau lebih, URL dinilai phishing.",
         icon : <GaugeIcon />,
-        iconClassName : "bg-blue-100 text-blue-700",
+        iconClassName : "bg-surface-2 text-accent-text",
         gridClassName : "md:col-span-3",
     },
     {
@@ -32,7 +32,7 @@ export const features : FeatureProps[] =  [
         description :
             "Grafik SHAP menunjukkan ciri mana yang mendorong hasil ke phishing dan mana yang ke aman.",
         icon : <BarsIcon />,
-        iconClassName : "bg-blue-100 text-blue-700",
+        iconClassName : "bg-surface-2 text-accent-text",
         gridClassName : "md:col-span-2",
     },
     {
@@ -40,7 +40,7 @@ export const features : FeatureProps[] =  [
         description :
             "Setiap hasil disertai saran singkat tentang apa yang sebaiknya Anda lakukan.",
         icon : <AdviceIcon />,
-        iconClassName : "bg-blue-100 text-blue-700",
+        iconClassName : "bg-surface-2 text-accent-text",
         gridClassName : "md:col-span-2",
     },
     {
@@ -48,7 +48,7 @@ export const features : FeatureProps[] =  [
         description :
             "Halaman Tentang menjelaskan kapan model sering keliru, misalnya untuk subdomain dan URL yang punya path.",
         icon : <BookIcon />,
-        iconClassName : "bg-blue-100 text-blue-700",
+        iconClassName : "bg-surface-2 text-accent-text",
         gridClassName : "md:col-span-2",
     },
 ];

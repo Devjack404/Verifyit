@@ -10,28 +10,28 @@ const CONTOH = [
 export default function HeroIllustration() {
     const maks = CONTOH[0].poin;
     return (
-        <figure className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-            <figcaption className="text-xs text-gray-500">Contoh hasil analisis</figcaption>
+        <figure className="rounded-2xl border border-line bg-surface p-6">
+            <figcaption className="text-xs text-ink-subtle">Contoh hasil analisis</figcaption>
             <div className="mt-2 flex items-baseline justify-between gap-4">
-                <p className="truncate font-semibold text-gray-900">secure-login-paypal-verify.xyz</p>
-                <p className="shrink-0 text-3xl font-bold text-red-600">98%</p>
+                <p className="truncate font-semibold text-ink">secure-login-paypal-verify.xyz</p>
+                <p className="shrink-0 text-3xl font-bold text-danger">98%</p>
             </div>
-            <p className="text-right text-xs text-gray-500">peluang phishing</p>
+            <p className="text-right text-xs text-ink-subtle">peluang phishing</p>
 
             <ul className="mt-5 space-y-3">
                 {CONTOH.map((c) => (
                     <li key={c.nama} className="text-sm">
                         <div className="flex justify-between gap-4">
-                            <span className="text-gray-700">{c.nama}</span>
-                            <span className="font-semibold text-red-600">+{c.poin.toFixed(1)}</span>
+                            <span className="text-ink-muted">{c.nama}</span>
+                            <span className="font-semibold text-danger">+{c.poin.toFixed(1)}</span>
                         </div>
-                        <div className="mt-1 h-2 rounded bg-gray-100">
-                            <div className="h-2 rounded bg-red-500" style={{ width: `${(c.poin / maks) * 100}%` }} />
+                        <div className="mt-1 h-2 rounded bg-surface-2">
+                            <div className="h-2 rounded bg-danger-bar" style={{ width: `${(c.poin / maks) * 100}%` }} />
                         </div>
                     </li>
                 ))}
             </ul>
-            <p className="mt-4 text-xs text-gray-500">
+            <p className="mt-4 text-xs text-ink-subtle">
                 Batang merah = ciri yang mendorong ke phishing (poin persen).
             </p>
         </figure>

@@ -38,7 +38,7 @@ export default function SearchBar({ examples }: SearchBarProps) {
     <div className="w-full">
       <form
         onSubmit={handleAnalyze}
-        className="flex w-full items-center gap-3 rounded-2xl border border-gray-200 bg-white p-2 pl-4 focus-within:border-blue-700 focus-within:ring-2 focus-within:ring-blue-200"
+        className="flex w-full items-center gap-3 rounded-2xl border border-line bg-surface p-2 pl-4 focus-within:border-accent-text focus-within:ring-2 focus-within:ring-accent/40"
       >
         <SearchIcon />
         <SearchInput value={url} onChange={setUrl} />
@@ -47,20 +47,20 @@ export default function SearchBar({ examples }: SearchBarProps) {
       </form>
 
       {error && (
-        <p role="alert" className="mt-3 text-left text-sm text-red-700">
+        <p role="alert" className="mt-3 text-left text-sm text-danger">
           {error}
         </p>
       )}
 
       {examples && examples.length > 0 && (
         <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
-          <span className="text-gray-500">Coba contoh:</span>
+          <span className="text-ink-subtle">Coba contoh:</span>
           {examples.map((ex) => (
             <button
               key={ex}
               type="button"
               onClick={() => setUrl(ex)}
-              className="rounded-full border border-gray-300 bg-white px-3 py-1 text-gray-700 hover:border-blue-700 hover:text-blue-800"
+              className="rounded-full border border-line bg-surface px-3 py-1 text-ink-muted hover:border-accent-text hover:text-accent-text"
             >
               {ex}
             </button>

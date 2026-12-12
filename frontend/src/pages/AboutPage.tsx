@@ -3,9 +3,9 @@ import { FEATURE_INFO } from "../constants/featureNames";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
     return (
-        <section className="mt-10 rounded-2xl bg-white p-8 shadow-md text-left">
+        <section className="mt-10 rounded-2xl bg-surface p-8 border border-line text-left">
             <h2 className="text-2xl font-bold">{title}</h2>
-            <div className="mt-4 space-y-3 leading-7 text-gray-700">{children}</div>
+            <div className="mt-4 space-y-3 leading-7 text-ink-muted">{children}</div>
         </section>
     );
 }
@@ -15,7 +15,7 @@ export default function AboutPage() {
         <div className="flex flex-1 justify-center px-6 pb-20">
             <div className="w-full max-w-4xl pt-16">
                 <h1 className="text-5xl font-bold text-center">Tentang VerifyIt XAI</h1>
-                <p className="mt-4 text-center text-gray-600">
+                <p className="mt-4 text-center text-ink-muted">
                     Pendeteksi URL phishing yang menjelaskan alasannya (XAI = Explainable AI). Dibuat untuk
                     tugas mata kuliah Data Mining.
                 </p>
@@ -54,7 +54,7 @@ export default function AboutPage() {
                     <ul className="space-y-2">
                         {Object.values(FEATURE_INFO).map((f) => (
                             <li key={f.name}>
-                                <b>{f.name}</b>: <span className="text-gray-600">{f.hint}</span>
+                                <b>{f.name}</b>: <span className="text-ink-muted">{f.hint}</span>
                             </li>
                         ))}
                     </ul>
@@ -67,8 +67,8 @@ export default function AboutPage() {
                         Jumlah nilai dasar dan semua kontribusi sama dengan peluang akhir.
                     </p>
                     <p>
-                        Pada grafik hasil, batang <span className="font-semibold text-red-600">merah</span>{" "}
-                        mendorong ke phishing dan batang <span className="font-semibold text-green-600">hijau</span>{" "}
+                        Pada grafik hasil, batang <span className="font-semibold text-danger">merah</span>{" "}
+                        mendorong ke phishing dan batang <span className="font-semibold text-safe">hijau</span>{" "}
                         mendorong ke aman. Makin panjang batang, makin besar pengaruhnya pada URL itu.
                     </p>
                 </Section>
@@ -112,7 +112,7 @@ export default function AboutPage() {
                 </Section>
 
                 <div className="mt-10 text-center">
-                    <Link to="/analyze" className="inline-block rounded-lg bg-blue-800 px-8 py-3 font-medium text-white hover:bg-blue-700">
+                    <Link to="/analyze" className="inline-block rounded-lg bg-accent px-8 py-3 font-medium text-white hover:bg-accent-hover">
                         Coba analisis URL
                     </Link>
                 </div>

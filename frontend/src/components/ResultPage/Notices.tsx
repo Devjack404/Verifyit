@@ -19,7 +19,7 @@ export default function Notices({ hasil }: { hasil: AnalyzeResult }) {
     return (
         <div className="space-y-4 text-left">
             {peringatSubdomain && (
-                <div className="rounded-2xl border border-yellow-300 bg-yellow-50 p-5 text-yellow-900">
+                <div className="rounded-2xl border border-warn-line bg-warn-tint p-5 text-warn-soft">
                     <p className="font-semibold">Peringatan: subdomain ikut menaikkan risiko</p>
                     <p className="mt-1 leading-7">
                         Fitur <b>jumlah subdomain</b> menambah peluang phishing sebesar {sub.poin.toFixed(0)} poin.
@@ -32,7 +32,7 @@ export default function Notices({ hasil }: { hasil: AnalyzeResult }) {
             )}
 
             {peringatAngka && (
-                <div className="rounded-2xl border border-yellow-300 bg-yellow-50 p-5 text-yellow-900">
+                <div className="rounded-2xl border border-warn-line bg-warn-tint p-5 text-warn-soft">
                     <p className="font-semibold">Peringatan: angka di URL ikut menaikkan risiko</p>
                     <p className="mt-1 leading-7">
                         Fitur <b>jumlah angka</b> menambah peluang phishing sebesar {angka.poin.toFixed(0)} poin
@@ -50,8 +50,8 @@ export default function Notices({ hasil }: { hasil: AnalyzeResult }) {
 // Disclaimer ditaruh di bawah grafik supaya tidak memotong alur baca hasil
 export function Disclaimer() {
     return (
-        <div className="rounded-2xl border border-gray-200 bg-white p-5 text-sm text-gray-600">
-            <p className="font-semibold text-gray-800">Catatan penting</p>
+        <div className="rounded-2xl border border-line bg-surface p-5 text-sm text-ink-muted">
+            <p className="font-semibold text-ink">Catatan penting</p>
             <p className="mt-1 leading-7">
                 Hasil ini hanyalah perkiraan model dan bisa salah, terutama untuk URL asli yang memiliki
                 path (misalnya <code>/login</code>) atau subdomain. Model hanya membaca teks URL, tidak
