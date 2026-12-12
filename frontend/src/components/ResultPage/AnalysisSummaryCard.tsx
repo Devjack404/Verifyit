@@ -1,3 +1,4 @@
+import { persen } from "../../lib/format";
 import type { AnalyzeResult } from "../../types/analyze";
 import { featureName } from "../../constants/featureNames";
 
@@ -20,7 +21,7 @@ export default function AnalysisSummarryCard({ hasil }: { hasil: AnalyzeResult }
             <div className="mt-4">
                 <h3 className="text-lg font-semibold">Ringkasan</h3>
                 <p className="mt-3 leading-7 text-ink-muted">
-                    Peluang phishing <b>{(hasil.probability * 100).toFixed(1)}%</b>, jadi dinilai{" "}
+                    Peluang phishing <b>{persen(hasil.probability)}</b>, jadi dinilai{" "}
                     <b>{phishing ? "phishing" : "aman"}</b> (ambang 50%).
                     {alasan.length > 0 && <> Faktor utama: {alasan.join(", ")}.</>}
                 </p>

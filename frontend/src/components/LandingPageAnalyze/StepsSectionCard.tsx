@@ -39,7 +39,7 @@ function StepCard({icon, title, description}: StepsCardProps) {
             </h3>
 
             {/* Description */}
-            <p className="mt-4 max-w-xs text-sm leading-6 text-ink-muted">
+            <p className="mt-3 max-w-xs text-base leading-7 text-ink-muted">
                 {description}
             </p> 
         </div>

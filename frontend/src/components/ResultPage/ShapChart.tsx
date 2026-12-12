@@ -2,10 +2,10 @@ import type { AnalyzeResult } from "../../types/analyze";
 import { FEATURE_INFO, featureName } from "../../constants/featureNames";
 import { Tooltip } from "../ui/tooltip-card";
 import { GlowBorder } from "../ui/glowing-effect";
+import { angka, persen, poin } from "../../lib/format";
 
 export default function ShapChart({ hasil }: { hasil: AnalyzeResult }) {
     const maks = Math.max(...hasil.shap.map((s) => Math.abs(s.contribution)), 0.0001);
-    const pct = (x: number) => (x * 100).toFixed(1) + "%";
 
     return (
         <section className="relative w-full rounded-2xl border border-line bg-surface p-6 text-left lg:p-8">
@@ -13,8 +13,8 @@ export default function ShapChart({ hasil }: { hasil: AnalyzeResult }) {
             <h2 className="text-2xl font-bold text-ink">Kenapa hasilnya begini?</h2>
             <p className="mt-1 text-sm text-ink-subtle">Penjelasan per ciri (SHAP)</p>
             <p className="mt-4 max-w-3xl text-ink-muted leading-7">
-                Dari rata-rata <b>{pct(hasil.base_value)}</b>, tiap ciri menaikkan atau menurunkan peluang
-                hingga <b>{pct(hasil.probability)}</b>. <span className="font-semibold text-danger">Merah</span> ke
+                Dari rata-rata <b>{persen(hasil.base_value)}</b>, tiap ciri menaikkan atau menurunkan peluang
+                hingga <b>{persen(hasil.probability)}</b>. <span className="font-semibold text-danger">Merah</span> ke
                 phishing, <span className="font-semibold text-safe">hijau</span> ke aman.
             </p>
 
@@ -32,7 +32,7 @@ export default function ShapChart({ hasil }: { hasil: AnalyzeResult }) {
                                 containerClassName="order-1 block cursor-help text-sm"
                             >
                                 <div className="font-medium underline decoration-ink-subtle decoration-dotted underline-offset-4">{featureName(s.feature)}</div>
-                                <div className="text-ink-subtle">nilai: {Number(s.value.toFixed(2))}</div>
+                                <div className="text-ink-subtle">nilai: {angka(s.value, 2)}</div>
                             </Tooltip>
 
                             {/* garis tengah = 0; kanan = ke phishing, kiri = ke aman */}
@@ -48,7 +48,7 @@ export default function ShapChart({ hasil }: { hasil: AnalyzeResult }) {
                             </div>
 
                             <div className={`order-2 text-right text-sm font-semibold sm:order-3 ${phishing ? "text-danger" : "text-safe"}`}>
-                                {phishing ? "+" : ""}{(s.contribution * 100).toFixed(1)} poin
+                                {poin(s.contribution)} poin
                             </div>
                         </div>
                     );

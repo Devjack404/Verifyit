@@ -1,5 +1,5 @@
 import { type ReactNode } from "react"
-import { BookIcon, ChatIcon, EyeIcon, LockIcon } from "../icons/Icons"
+import { AdviceIcon, BarsIcon, BookIcon, GaugeIcon } from "../icons/Icons"
 import { GlowBorder } from "../ui/glowing-effect"
 
 export interface WhyCardProps {
@@ -8,26 +8,28 @@ export interface WhyCardProps {
     description : string,
 }
 
+// Satu bagian gabungan: apa yang didapat dari setiap analisis + angka model.
+// (Dulu ada dua bagian terpisah dengan isi yang saling mengulang.)
 export const WhyCardData : WhyCardProps[] = [
     {
-        icon : <ChatIcon />,
-        title : "Mudah dipahami",
-        description : "Tanpa istilah teknis."
+        icon : <GaugeIcon />,
+        title : "Peluang phishing",
+        description : "Skor 0–100%. Mulai 50%, URL dinilai phishing."
     },
     {
-        icon : <EyeIcon />,
-        title : "Transparan",
-        description : "Terlihat ciri yang menaikkan atau menurunkan skor."
+        icon : <BarsIcon />,
+        title : "Alasan yang terlihat",
+        description : "Grafik SHAP menunjukkan ciri mana yang menaikkan atau menurunkan skor."
     },
     {
-        icon : <LockIcon />,
-        title : "Menjaga privasi",
-        description : "URL tidak disimpan dan tidak dibuka."
+        icon : <AdviceIcon />,
+        title : "Saran langkah berikutnya",
+        description : "Setiap hasil disertai saran singkat."
     },
     {
         icon : <BookIcon />,
-        title : "Edukatif",
-        description : "Belajar mengenali URL yang mencurigakan."
+        title : "Jujur soal batasan",
+        description : "Kapan model sering keliru dijelaskan di halaman Tentang."
     },
 ]
 
@@ -42,17 +44,17 @@ const FAKTA = [
 export default function WhyCard () {
     return (
         <section className="mx-auto max-w-6xl px-6 py-20">
-            <h2 className="text-3xl font-bold text-ink">Dibuat agar mudah dipercaya</h2>
+            <h2 className="text-3xl font-bold text-ink">Yang Anda dapat dari setiap analisis</h2>
 
             <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-2">
-                {/* Kiri: 4 kartu alasan */}
+                {/* Kiri: 4 kartu */}
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     {WhyCardData.map((card) => (
                         <div key={card.title} className="relative rounded-2xl border border-line bg-surface p-6">
                             <GlowBorder />
                             <div className="mb-4 text-accent-text">{card.icon}</div>
                             <h3 className="text-lg font-semibold text-ink">{card.title}</h3>
-                            <p className="mt-2 leading-relaxed text-ink-muted">{card.description}</p>
+                            <p className="mt-2 text-base leading-relaxed text-ink-muted">{card.description}</p>
                         </div>
                     ))}
                 </div>
@@ -65,11 +67,11 @@ export default function WhyCard () {
                         {FAKTA.map((f) => (
                             <div key={f.label}>
                                 <dt className="text-3xl font-bold text-accent-text sm:text-4xl">{f.angka}</dt>
-                                <dd className="mt-2 text-sm leading-6 text-ink-muted">{f.label}</dd>
+                                <dd className="mt-2 text-[0.9375rem] leading-6 text-ink-muted">{f.label}</dd>
                             </div>
                         ))}
                     </dl>
-                    <p className="mt-8 border-t border-line pt-5 text-sm leading-6 text-ink-subtle">
+                    <p className="mt-8 border-t border-line pt-5 text-[0.9375rem] leading-6 text-ink-subtle">
                         Diukur dengan cara ketat supaya jujur. Model tetap bisa keliru.
                     </p>
                 </div>

@@ -18,7 +18,7 @@ export default function Navbar() {
   return (
     <>
       <FloatingNav
-        brand={<Logo className="h-7 w-auto sm:h-8" />}
+        brand={<Logo size="sm" />}
         navItems={MENU}
         action={
           <Link

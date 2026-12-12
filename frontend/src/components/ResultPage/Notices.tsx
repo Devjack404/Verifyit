@@ -1,3 +1,4 @@
+import { angka } from "../../lib/format";
 import type { AnalyzeResult } from "../../types/analyze";
 
 // Ambil kontribusi SHAP (dalam poin) dan nilai sebuah fitur
@@ -9,10 +10,10 @@ function ambil(hasil: AnalyzeResult, fitur: string) {
 export default function Notices({ hasil }: { hasil: AnalyzeResult }) {
     const curiga = hasil.probability >= 0.25; // hanya tampil kalau hasilnya mengarah ke phishing
     const sub = ambil(hasil, "jml_subdomain");
-    const angka = ambil(hasil, "jml_angka");
+    const dataAngka = ambil(hasil, "jml_angka");
 
     const peringatSubdomain = curiga && sub.nilai > 0 && sub.poin >= 10;
-    const peringatAngka = curiga && angka.nilai > 0 && angka.poin >= 10;
+    const peringatAngka = curiga && dataAngka.nilai > 0 && dataAngka.poin >= 10;
 
     if (!peringatSubdomain && !peringatAngka) return null;
 
@@ -22,7 +23,7 @@ export default function Notices({ hasil }: { hasil: AnalyzeResult }) {
                 <div className="rounded-2xl border border-warn-line bg-warn-tint p-5 text-warn-soft">
                     <p className="font-semibold">Subdomain ikut menaikkan skor</p>
                     <p className="mt-1 leading-7">
-                        +{sub.poin.toFixed(0)} poin dari subdomain. Situs asli seperti <code>mail.</code> atau{" "}
+                        +{angka(sub.poin, 0)} poin dari subdomain. Situs asli seperti <code>mail.</code> atau{" "}
                         <code>docs.</code> sering ikut dicurigai. Periksa nama domain utamanya.
                     </p>
                 </div>
@@ -32,7 +33,7 @@ export default function Notices({ hasil }: { hasil: AnalyzeResult }) {
                 <div className="rounded-2xl border border-warn-line bg-warn-tint p-5 text-warn-soft">
                     <p className="font-semibold">Angka di URL ikut menaikkan skor</p>
                     <p className="mt-1 leading-7">
-                        +{angka.poin.toFixed(0)} poin dari {angka.nilai} angka. Angka di path situs asli (misalnya{" "}
+                        +{angka(dataAngka.poin, 0)} poin dari {dataAngka.nilai} angka. Angka di path situs asli (misalnya{" "}
                         <code>/docs/3/</code>) bisa membuat model keliru.
                     </p>
                 </div>
@@ -46,7 +47,7 @@ export default function Notices({ hasil }: { hasil: AnalyzeResult }) {
 // Disclaimer ditaruh di bawah grafik supaya tidak memotong alur baca hasil
 export function Disclaimer() {
     return (
-        <div className="rounded-2xl border border-line bg-surface p-5 text-sm text-ink-muted">
+        <div className="rounded-2xl border border-line bg-surface p-5 text-[0.9375rem] leading-6 text-ink-muted">
             <p className="font-semibold text-ink">Catatan penting</p>
             <p className="mt-1 leading-7">
                 Ini perkiraan model dan bisa salah, terutama untuk URL dengan path (misalnya{" "}

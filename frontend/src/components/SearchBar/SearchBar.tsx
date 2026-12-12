@@ -17,9 +17,11 @@ const CONTOH_BERGANTI = [
 type SearchBarProps = {
   // Contoh URL yang bisa diklik untuk mengisi kotak input (opsional)
   examples?: string[];
+  // id kotak input; perlu berbeda kalau ada dua search bar di satu halaman
+  inputId?: string;
 };
 
-export default function SearchBar({ examples }: SearchBarProps) {
+export default function SearchBar({ examples, inputId = "url-input" }: SearchBarProps) {
   const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -43,9 +45,9 @@ export default function SearchBar({ examples }: SearchBarProps) {
 
   return (
     <div className="w-full">
-      <label htmlFor="url-input" className="sr-only">URL yang ingin dianalisis</label>
+      <label htmlFor={inputId} className="sr-only">URL yang ingin dianalisis</label>
       <PlaceholdersAndVanishInput
-        inputId="url-input"
+        inputId={inputId}
         placeholders={CONTOH_BERGANTI}
         value={url}
         onValueChange={setUrl}

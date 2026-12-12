@@ -1,3 +1,5 @@
+import { poin } from "../../lib/format";
+
 // Ilustrasi beranda: contoh hasil nyata dari aplikasi (URL palsu "secure-login-paypal-verify.xyz",
 // lihat screenshot ss13). Menunjukkan inti aplikasi: peluang phishing + alasan per fitur (SHAP).
 const CONTOH = [
@@ -23,7 +25,7 @@ export default function HeroIllustration() {
                     <li key={c.nama} className="text-sm">
                         <div className="flex justify-between gap-4">
                             <span className="text-ink-muted">{c.nama}</span>
-                            <span className="font-semibold text-danger">+{c.poin.toFixed(1)}</span>
+                            <span className="font-semibold text-danger">{poin(c.poin / 100)}</span>
                         </div>
                         <div className="mt-1 h-2 rounded bg-surface-2">
                             <div className="h-2 rounded bg-danger-bar" style={{ width: `${(c.poin / maks) * 100}%` }} />

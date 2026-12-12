@@ -1,16 +1,23 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
 import { cn } from "../../lib/utils";
 
 // Diadaptasi dari Aceternity UI "canvas-reveal-effect-demo-3":
-// latar hitam, titik-titik biru/ungu muncul saat kursor berada di atas hero.
-// Efek (three.js) baru diunduh saat pertama kali di-hover, jadi beranda tetap cepat dibuka.
+// latar hitam dengan titik biru/ungu yang samar saat diam dan makin terang saat kursor di atasnya.
+// Efek (three.js) dimuat terpisah sesudah halaman tampil, jadi teks dan search bar muncul lebih dulu.
 const CanvasRevealEffect = lazy(() =>
     import("../ui/canvas-reveal-effect").then((m) => ({ default: m.CanvasRevealEffect }))
 );
 
-// Berapa lama efek tetap tampil setelah kursor keluar dari hero
+// Berapa lama efek tetap terang setelah kursor keluar dari hero
 const JEDA_SEBELUM_PUDAR_MS = 800;
+// Saat diam (atau di HP yang tidak punya kursor) efek tetap tampil, tapi samar
+const OPASITAS_DIAM = 0.4;
+
+// Hemat kuota: jangan muat efek kalau pengguna menyalakan mode hemat data
+const hematData =
+    typeof navigator !== "undefined" &&
+    (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
 
 const kurangiGerak =
     typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -41,6 +48,15 @@ export default function HeroCanvasBackground({
 
     const sectionRef = useRef<HTMLElement>(null);
     const diDalam = useRef(false);
+    // Efek hanya digambar saat section terlihat di layar (hemat baterai saat menggulir ke bawah)
+    const terlihat = useInView(sectionRef, { margin: "100px" });
+    // Efek dimuat sebentar setelah halaman tampil, supaya teks dan search bar muncul lebih dulu
+    const [siap, setSiap] = useState(false);
+    useEffect(() => {
+        if (kurangiGerak || hematData) return;
+        const t = setTimeout(() => setSiap(true), 400);
+        return () => clearTimeout(t);
+    }, []);
 
     // Kursor masuk: batalkan rencana menutup, tampilkan efek
     const masuk = () => {
@@ -97,12 +113,16 @@ export default function HeroCanvasBackground({
             )}
 
             <AnimatePresence>
-                {hovered && !kurangiGerak && (
+                {siap && terlihat && (
                     <motion.div
                         key="efek-titik"
                         initial={{ opacity: 0 }}
-                        animate={{ opacity: 1, transition: { duration: 0.5, ease: "easeOut" } }}
-                        exit={{ opacity: 0, transition: { duration: 1.2, ease: "easeInOut" } }}
+                        animate={
+                            hovered
+                                ? { opacity: 1, transition: { duration: 0.5, ease: "easeOut" } }
+                                : { opacity: OPASITAS_DIAM, transition: { duration: 1.2, ease: "easeInOut" } }
+                        }
+                        exit={{ opacity: 0, transition: { duration: 0.6 } }}
                         className="absolute inset-0 h-full w-full"
                         aria-hidden="true"
                     >
