@@ -4,6 +4,7 @@ import { FEATURE_INFO, featureName } from "../../constants/featureNames";
 import { Tooltip } from "../ui/tooltip-card";
 import { GlowBorder } from "../ui/glowing-effect";
 import { angka, persen, poin } from "../../lib/format";
+import { motion, useReducedMotion } from "motion/react";
 
 // Awalnya hanya ciri paling berpengaruh yang ditampilkan, supaya mudah dibaca orang awam
 const JUMLAH_AWAL = 5;
@@ -13,6 +14,8 @@ export default function ShapChart({ hasil }: { hasil: AnalyzeResult }) {
     const urut = [...hasil.shap].sort((a, b) => Math.abs(b.contribution) - Math.abs(a.contribution));
     const tampil = semua ? urut : urut.slice(0, JUMLAH_AWAL);
     const maks = Math.max(...urut.map((s) => Math.abs(s.contribution)), 0.0001);
+    // Batang tumbuh dari garis tengah satu per satu, berurutan dari ciri paling berpengaruh
+    const kurangiGerak = useReducedMotion();
 
     return (
         <section className="relative w-full rounded-2xl border border-line bg-surface p-5 text-left sm:p-8">
@@ -31,7 +34,7 @@ export default function ShapChart({ hasil }: { hasil: AnalyzeResult }) {
             </div>
 
             <div id="daftar-ciri" className="mt-2 space-y-4 sm:space-y-3">
-                {tampil.map((s) => {
+                {tampil.map((s, i) => {
                     const lebar = (Math.abs(s.contribution) / maks) * 50; // % dari lebar total
                     const phishing = s.contribution > 0;
                     const info = FEATURE_INFO[s.feature];
@@ -55,11 +58,21 @@ export default function ShapChart({ hasil }: { hasil: AnalyzeResult }) {
                             {/* garis tengah = 0; kanan = ke phishing, kiri = ke aman */}
                             <div className="relative order-3 col-span-2 h-5 rounded bg-surface-2 sm:order-2 sm:col-span-1">
                                 <div className="absolute left-1/2 top-0 h-full w-px bg-ink-subtle" />
-                                <div
+                                <motion.div
                                     className={`absolute top-0 h-full ${phishing ? "bg-danger-bar rounded-r" : "bg-safe-bar rounded-l"}`}
                                     style={{
                                         width: `${lebar}%`,
                                         left: phishing ? "50%" : `${50 - lebar}%`,
+                                        transformOrigin: phishing ? "left" : "right",
+                                    }}
+                                    initial={kurangiGerak ? false : { scaleX: 0 }}
+                                    whileInView={{ scaleX: 1 }}
+                                    viewport={{ once: true, amount: 0.6 }}
+                                    transition={{
+                                        duration: 0.8,
+                                        ease: [0.22, 1, 0.36, 1],
+                                        // 5 batang pertama menunggu cincin skor mulai, lalu tumbuh satu per satu
+                                        delay: i < JUMLAH_AWAL ? 0.6 + i * 0.12 : (i - JUMLAH_AWAL) * 0.08,
                                     }}
                                 />
                             </div>
