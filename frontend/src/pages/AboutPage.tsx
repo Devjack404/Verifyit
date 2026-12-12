@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
 import { FEATURE_INFO } from "../constants/featureNames";
 import { DotBackground } from "../components/ui/dot-background";
+import { GlowBorder } from "../components/ui/glowing-effect";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
     return (
-        <section className="mt-10 rounded-2xl bg-surface p-8 border border-line text-left">
+        <section className="relative mt-10 rounded-2xl border border-line bg-surface p-8 text-left">
+            <GlowBorder />
             <h2 className="text-2xl font-bold">{title}</h2>
             <div className="mt-4 space-y-3 leading-7 text-ink-muted">{children}</div>
         </section>

@@ -188,3 +188,18 @@ const GlowingEffect = memo(
 GlowingEffect.displayName = "GlowingEffect";
 
 export { GlowingEffect };
+
+// Pengaturan glow yang sama untuk semua kartu VerifyIt.
+// Pakai di dalam elemen yang punya class "relative" dan sudut membulat.
+export function GlowBorder() {
+  return (
+    <GlowingEffect
+      disabled={false}
+      glow={false}
+      spread={60}
+      proximity={80}
+      inactiveZone={0.01}
+      borderWidth={3}
+    />
+  );
+}

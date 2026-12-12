@@ -1,13 +1,15 @@
 import type { AnalyzeResult } from "../../types/analyze";
 import { FEATURE_INFO, featureName } from "../../constants/featureNames";
 import { Tooltip } from "../ui/tooltip-card";
+import { GlowBorder } from "../ui/glowing-effect";
 
 export default function ShapChart({ hasil }: { hasil: AnalyzeResult }) {
     const maks = Math.max(...hasil.shap.map((s) => Math.abs(s.contribution)), 0.0001);
     const pct = (x: number) => (x * 100).toFixed(1) + "%";
 
     return (
-        <section className="w-full rounded-2xl bg-surface p-6 text-left border border-line lg:p-8">
+        <section className="relative w-full rounded-2xl border border-line bg-surface p-6 text-left lg:p-8">
+            <GlowBorder />
             <h2 className="text-2xl font-bold text-ink">Kenapa model memutuskan begini?</h2>
             <p className="mt-1 text-sm text-ink-subtle">Penjelasan per ciri dengan metode SHAP</p>
             <p className="mt-4 max-w-3xl text-ink-muted leading-7">
