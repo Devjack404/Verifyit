@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { cn } from "../../lib/utils";
 
 // Diadaptasi dari Aceternity UI "canvas-reveal-effect-demo-3":
 // latar hitam, titik-titik biru/ungu muncul saat kursor berada di atas hero.
@@ -14,7 +15,27 @@ const JEDA_SEBELUM_PUDAR_MS = 800;
 const kurangiGerak =
     typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export default function HeroCanvasBackground({ children }: { children: ReactNode }) {
+type Props = {
+    children: ReactNode;
+    /** Kelas tambahan untuk section pembungkus (mis. border atau tinggi minimum) */
+    className?: string;
+    /** Posisi lapisan gelap di belakang teks: "kiri" untuk hero beranda, "tengah" untuk teks rata tengah */
+    posisiTeks?: "kiri" | "tengah";
+    /** Tampilkan titik diam samar saat efek animasi tidak aktif */
+    titikDiam?: boolean;
+};
+
+const LAPISAN_GELAP = {
+    kiri: "[mask-image:radial-gradient(700px_at_30%_50%,white,transparent)]",
+    tengah: "[mask-image:radial-gradient(ellipse_720px_440px_at_50%_35%,white_40%,transparent)]",
+};
+
+export default function HeroCanvasBackground({
+    children,
+    className,
+    posisiTeks = "kiri",
+    titikDiam = false,
+}: Props) {
     const [hovered, setHovered] = useState(false);
     const timerTutup = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -37,8 +58,15 @@ export default function HeroCanvasBackground({ children }: { children: ReactNode
         <section
             onMouseEnter={masuk}
             onMouseLeave={keluar}
-            className="relative overflow-hidden border-b border-line bg-black"
+            className={cn("relative overflow-hidden bg-black", className)}
         >
+            {titikDiam && (
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 [background-image:radial-gradient(#4a4a58_1px,transparent_1px)] [background-size:20px_20px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)]"
+                />
+            )}
+
             <AnimatePresence>
                 {hovered && !kurangiGerak && (
                     <motion.div
@@ -66,7 +94,7 @@ export default function HeroCanvasBackground({ children }: { children: ReactNode
             </AnimatePresence>
 
             {/* Lapisan gelap di belakang teks supaya tulisan tetap mudah dibaca */}
-            <div className="pointer-events-none absolute inset-0 bg-black/60 [mask-image:radial-gradient(700px_at_30%_50%,white,transparent)]" />
+            <div className={cn("pointer-events-none absolute inset-0 bg-black/60", LAPISAN_GELAP[posisiTeks])} />
 
             <div className="relative z-20">{children}</div>
         </section>

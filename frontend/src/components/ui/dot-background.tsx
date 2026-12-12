@@ -8,7 +8,7 @@ export function DotBackground({ children, className }: { children: ReactNode; cl
     <div className={cn("relative w-full", className)}>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 [background-image:radial-gradient(#3a3a46_1px,transparent_1px)] [background-size:20px_20px]"
+        className="pointer-events-none absolute inset-0 [background-image:radial-gradient(#4a4a58_1px,transparent_1px)] [background-size:20px_20px]"
       />
       {/* Pinggir dibuat memudar supaya titik hanya terlihat di tengah */}
       <div

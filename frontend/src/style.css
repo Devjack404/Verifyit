@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* Font Google Sans (lisensi OFL, bebas pakai), disimpan lokal lewat paket npm, bukan CDN.
+   Hanya versi tegak dengan bobot 400–700; browser cukup mengunduh huruf Latin (~36 KB). */
+@import "@fontsource-variable/google-sans/wght.css";
 
 /* Aturan dasar ditaruh di @layer base supaya class Tailwind (misalnya outline-none)
    tetap bisa menimpanya. Tanpa layer, aturan ini selalu menang dan input jadi bergaris ganda. */
@@ -29,6 +32,7 @@
    Semua warna aplikasi diambil dari sini, jadi cukup ubah di satu tempat.
    Kontras teks sudah dicek (WCAG AA, minimal 4,5 : 1). */
 @theme {
+  --font-sans: "Google Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --color-bg: #09090b;          /* latar halaman */
   --color-surface: #131318;     /* kartu */
   --color-surface-2: #1c1c23;   /* kotak di dalam kartu, input, jalur grafik */
