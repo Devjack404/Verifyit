@@ -39,6 +39,9 @@ export default function HeroCanvasBackground({
     const [hovered, setHovered] = useState(false);
     const timerTutup = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+    const sectionRef = useRef<HTMLElement>(null);
+    const diDalam = useRef(false);
+
     // Kursor masuk: batalkan rencana menutup, tampilkan efek
     const masuk = () => {
         if (timerTutup.current) clearTimeout(timerTutup.current);
@@ -50,15 +53,41 @@ export default function HeroCanvasBackground({
         if (timerTutup.current) clearTimeout(timerTutup.current);
         timerTutup.current = setTimeout(() => setHovered(false), JEDA_SEBELUM_PUDAR_MS);
     };
-    useEffect(() => () => {
-        if (timerTutup.current) clearTimeout(timerTutup.current);
+
+    // Posisi kursor dicek terhadap kotak section (bukan onMouseEnter), supaya efek tetap
+    // menyala saat kursor berada di atas navbar yang mengambang di atas section ini.
+    useEffect(() => {
+        if (kurangiGerak) return;
+        const cek = (e: PointerEvent) => {
+            const kotak = sectionRef.current?.getBoundingClientRect();
+            if (!kotak) return;
+            const dalam =
+                e.clientX >= kotak.left && e.clientX <= kotak.right &&
+                e.clientY >= kotak.top && e.clientY <= kotak.bottom;
+            if (dalam === diDalam.current) return;
+            diDalam.current = dalam;
+            if (dalam) masuk(); else keluar();
+        };
+        const keluarJendela = () => {
+            if (!diDalam.current) return;
+            diDalam.current = false;
+            keluar();
+        };
+        window.addEventListener("pointermove", cek, { passive: true });
+        document.documentElement.addEventListener("pointerleave", keluarJendela);
+        return () => {
+            window.removeEventListener("pointermove", cek);
+            document.documentElement.removeEventListener("pointerleave", keluarJendela);
+            if (timerTutup.current) clearTimeout(timerTutup.current);
+        };
     }, []);
 
     return (
+        // Section dimulai dari tepi atas layar (di belakang navbar mengambang) dan setinggi
+        // satu layar penuh. pt-20 memberi ruang supaya isi tidak tertutup navbar.
         <section
-            onMouseEnter={masuk}
-            onMouseLeave={keluar}
-            className={cn("relative overflow-hidden bg-black", className)}
+            ref={sectionRef}
+            className={cn("relative flex min-h-svh flex-col justify-center overflow-hidden bg-bg pt-20", className)}
         >
             {titikDiam && (
                 <div
@@ -96,7 +125,7 @@ export default function HeroCanvasBackground({
             {/* Lapisan gelap di belakang teks supaya tulisan tetap mudah dibaca */}
             <div className={cn("pointer-events-none absolute inset-0 bg-black/60", LAPISAN_GELAP[posisiTeks])} />
 
-            <div className="relative z-20">{children}</div>
+            <div className="relative z-20 w-full">{children}</div>
         </section>
     );
 }

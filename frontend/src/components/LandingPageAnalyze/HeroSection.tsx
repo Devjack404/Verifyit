@@ -4,7 +4,7 @@ import HeroCanvasBackground from "./HeroCanvasBackground"
 
 export default function HeroSection () {
     return (
-        <HeroCanvasBackground className="border-b border-line">
+        <HeroCanvasBackground>
             <div className="mx-auto flex max-w-6xl flex-col gap-12 lg:flex-row lg:items-center px-6 py-16 lg:py-24">
 
                 <div className="w-full min-w-0 flex-1">

@@ -12,8 +12,8 @@ export default function AnalyzePage() {
   return (
     // Efek titik animasi yang sama dengan beranda: muncul saat kursor di area ini,
     // lalu memudar pelan setelah kursor keluar. Saat diam, titik samar tetap terlihat.
-    <HeroCanvasBackground posisiTeks="tengah" titikDiam className="min-h-[calc(100svh-4rem)]">
-      <div className="flex flex-col items-center px-6 pb-24 pt-20">
+    <HeroCanvasBackground posisiTeks="tengah" titikDiam>
+      <div className="flex flex-col items-center px-6 pb-24 pt-8">
         <h1 className="text-center text-4xl font-bold text-ink lg:text-5xl">Analisis URL</h1>
 
         <p className="mt-4 max-w-2xl text-center text-lg leading-8 text-ink-muted">

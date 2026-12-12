@@ -1,23 +1,37 @@
+import { Link, useLocation } from "react-router-dom";
 import Logo from "./Logo";
-import NavActions from "./NavbarActions";
-import NavLinks from "./NavLinks";
+import { FloatingNav } from "../ui/floating-navbar";
+import { HomeIcon, InfoIcon } from "../icons/Icons";
 
+const MENU = [
+  { name: "Beranda", link: "/", icon: <HomeIcon className="h-4 w-4" /> },
+  { name: "Tentang", link: "/about", icon: <InfoIcon className="h-4 w-4" /> },
+];
 
+// Halaman yang bagian atasnya memakai latar animasi penuh layar.
+// Di sana latar sengaja dimulai dari tepi atas (di belakang navbar), jadi tidak perlu ruang kosong.
+const HALAMAN_LATAR_PENUH = ["/", "/analyze"];
 
-export default function Navbar(){
-    return (
-        <nav className="sticky top-0 z-50 border-b border-line bg-bg/90 backdrop-blur">
-            <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-8">
-                <Logo />
-
-                <div className="flex items-center gap-6 sm:gap-10">
-                    <NavLinks />
-                    <NavActions />
-                </div>
-            </div>
-        </nav>
-    );
+export default function Navbar() {
+  const { pathname } = useLocation();
+  const latarPenuh = HALAMAN_LATAR_PENUH.includes(pathname);
+  return (
+    <>
+      <FloatingNav
+        brand={<Logo className="h-7 w-auto sm:h-8" />}
+        navItems={MENU}
+        action={
+          <Link
+            to="/analyze"
+            className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-hover sm:px-5"
+          >
+            <span className="sm:hidden">Analisis</span>
+            <span className="hidden sm:inline">Analisis URL</span>
+          </Link>
+        }
+      />
+      {/* Ruang kosong setinggi navbar supaya konten paling atas tidak tertutup */}
+      {!latarPenuh && <div aria-hidden="true" className="h-20" />}
+    </>
+  );
 }
-
-
-

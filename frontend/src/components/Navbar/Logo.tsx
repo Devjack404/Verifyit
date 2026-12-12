@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
 
-export default function Logo() {
+export default function Logo({ className = "h-10 w-auto" }: { className?: string }) {
   return (
     <Link to="/" aria-label="VerifyIt XAI, ke beranda" className="inline-flex">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 380 90"
-        className="h-10 w-auto"
+        className={className}
         fill="none"
         role="img"
         aria-hidden="true"
