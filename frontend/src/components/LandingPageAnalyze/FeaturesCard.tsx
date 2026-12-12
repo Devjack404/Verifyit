@@ -1,4 +1,5 @@
 import type { FeatureProps } from "./features.data";
+import { GlowingEffect } from "../ui/glowing-effect";
 
 interface FeatureCardProps {
     feature : FeatureProps;
@@ -9,7 +10,8 @@ export default function FeaturesCard({
 }: FeatureCardProps) {
     return (
         <article 
-            className={`rounded-2xl border border-line bg-surface p-6 ${feature.gridClassName}`}>
+            className={`relative rounded-2xl border border-line bg-surface p-6 ${feature.gridClassName}`}>
+            <GlowingEffect disabled={false} glow={false} spread={40} proximity={64} inactiveZone={0.01} borderWidth={2} />
 
             <div 
                 className={`mb-4 flex h-10 w-10 items-center justify-center rounded-xl ${feature.iconClassName}`}

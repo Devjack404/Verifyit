@@ -1,4 +1,5 @@
 import SearchBar from "../components/SearchBar/SearchBar";
+import { DotBackground } from "../components/ui/dot-background";
 
 // Contoh: satu situs asli, satu tiruan phishing, satu situs asli yang sering keliru (subdomain + angka di path)
 const CONTOH_URL = [
@@ -9,6 +10,7 @@ const CONTOH_URL = [
 
 export default function AnalyzePage() {
   return (
+    <DotBackground>
     <div className="flex flex-1 flex-col items-center px-6 pb-24 pt-20">
       <h1 className="text-center text-4xl font-bold text-ink lg:text-5xl">Analisis URL</h1>
 
@@ -26,5 +28,6 @@ export default function AnalyzePage() {
         membaca teks URL untuk menghitung hasilnya.
       </p>
     </div>
+    </DotBackground>
   );
 }

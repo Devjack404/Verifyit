@@ -1,10 +1,18 @@
-import SearchInput from "./SearchInput";
 import AnalyzeButton from "./AnalyzeButton";
 import ClearButton from "./ClearButton";
 import SearchIcon from "./SearchIcon";
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { analyzeUrl } from "../../api/analyzeApi";
+import { PlaceholdersAndVanishInput } from "../ui/placeholders-and-vanish-input";
+
+// Contoh yang bergantian muncul di kotak input
+const CONTOH_BERGANTI = [
+  "Tempel URL di sini",
+  "https://www.google.com",
+  "secure-login-paypal-verify.xyz",
+  "https://docs.python.org/3/",
+];
 
 type SearchBarProps = {
   // Contoh URL yang bisa diklik untuk mengisi kotak input (opsional)
@@ -18,8 +26,7 @@ export default function SearchBar({ examples }: SearchBarProps) {
   const navigate = useNavigate();
 
   // Dipanggil saat tombol Analisis diklik atau tombol Enter ditekan
-  const handleAnalyze = async (e: FormEvent) => {
-    e.preventDefault();
+  const handleAnalyze = async () => {
     setError("");
     setLoading(true);
     try {
@@ -36,15 +43,21 @@ export default function SearchBar({ examples }: SearchBarProps) {
 
   return (
     <div className="w-full">
-      <form
+      <label htmlFor="url-input" className="sr-only">URL yang ingin dianalisis</label>
+      <PlaceholdersAndVanishInput
+        inputId="url-input"
+        placeholders={CONTOH_BERGANTI}
+        value={url}
+        onValueChange={setUrl}
         onSubmit={handleAnalyze}
-        className="flex w-full items-center gap-3 rounded-2xl border border-line bg-surface p-2 pl-4 focus-within:border-accent-text focus-within:ring-2 focus-within:ring-accent/40"
-      >
-        <SearchIcon />
-        <SearchInput value={url} onChange={setUrl} />
-        {url && <ClearButton onClick={() => setUrl("")} />}
-        <AnalyzeButton loading={loading} />
-      </form>
+        icon={<SearchIcon />}
+        button={
+          <>
+            {url && <ClearButton onClick={() => setUrl("")} />}
+            <AnalyzeButton loading={loading} />
+          </>
+        }
+      />
 
       {error && (
         <p role="alert" className="mt-3 text-left text-sm text-danger">

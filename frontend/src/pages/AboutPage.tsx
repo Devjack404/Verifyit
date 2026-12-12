@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { FEATURE_INFO } from "../constants/featureNames";
+import { DotBackground } from "../components/ui/dot-background";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
     return (
@@ -13,12 +14,14 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 export default function AboutPage() {
     return (
         <div className="flex flex-1 justify-center px-6 pb-20">
-            <div className="w-full max-w-4xl pt-16">
-                <h1 className="text-5xl font-bold text-center">Tentang VerifyIt XAI</h1>
-                <p className="mt-4 text-center text-ink-muted">
-                    Pendeteksi URL phishing yang menjelaskan alasannya (XAI = Explainable AI). Dibuat untuk
-                    tugas mata kuliah Data Mining.
-                </p>
+            <div className="w-full max-w-4xl pt-6">
+                <DotBackground className="py-10">
+                    <h1 className="text-5xl font-bold text-center">Tentang VerifyIt XAI</h1>
+                    <p className="mt-4 text-center text-ink-muted">
+                        Pendeteksi URL phishing yang menjelaskan alasannya (XAI = Explainable AI). Dibuat untuk
+                        tugas mata kuliah Data Mining.
+                    </p>
+                </DotBackground>
 
                 <Section title="Cara kerja singkat">
                     <p>Anda memasukkan sebuah URL. Aplikasi lalu:</p>

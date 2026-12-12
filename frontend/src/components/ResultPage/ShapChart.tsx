@@ -1,5 +1,6 @@
 import type { AnalyzeResult } from "../../types/analyze";
 import { FEATURE_INFO, featureName } from "../../constants/featureNames";
+import { Tooltip } from "../ui/tooltip-card";
 
 export default function ShapChart({ hasil }: { hasil: AnalyzeResult }) {
     const maks = Math.max(...hasil.shap.map((s) => Math.abs(s.contribution)), 0.0001);
@@ -23,13 +24,15 @@ export default function ShapChart({ hasil }: { hasil: AnalyzeResult }) {
                     return (
                         <div
                             key={s.feature}
-                            title={FEATURE_INFO[s.feature]?.hint}
                             className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 sm:grid-cols-[14rem_1fr_5rem] sm:gap-x-4"
                         >
-                            <div className="order-1 text-sm">
-                                <div className="font-medium">{featureName(s.feature)}</div>
+                            <Tooltip
+                                content={FEATURE_INFO[s.feature]?.hint ?? s.feature}
+                                containerClassName="order-1 block cursor-help text-sm"
+                            >
+                                <div className="font-medium underline decoration-ink-subtle decoration-dotted underline-offset-4">{featureName(s.feature)}</div>
                                 <div className="text-ink-subtle">nilai: {Number(s.value.toFixed(2))}</div>
-                            </div>
+                            </Tooltip>
 
                             {/* garis tengah = 0; kanan = ke phishing, kiri = ke aman */}
                             <div className="relative order-3 col-span-2 h-6 rounded bg-surface-2 sm:order-2 sm:col-span-1">
@@ -54,7 +57,7 @@ export default function ShapChart({ hasil }: { hasil: AnalyzeResult }) {
                 <span>← ke aman</span>
                 <span>ke phishing →</span>
             </div>
-            <p className="mt-4 text-xs text-ink-subtle">Arahkan kursor ke nama ciri untuk melihat artinya.</p>
+            <p className="mt-4 text-xs text-ink-subtle">Arahkan kursor atau ketuk nama ciri untuk melihat artinya.</p>
         </section>
     );
 }

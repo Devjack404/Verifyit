@@ -1,23 +1,27 @@
 @import "tailwindcss";
 
-/* Semua elemen yang bisa diklik memakai kursor tangan */
-button:not(:disabled),
-a,
-[role="button"],
-label {
-  cursor: pointer;
-}
+/* Aturan dasar ditaruh di @layer base supaya class Tailwind (misalnya outline-none)
+   tetap bisa menimpanya. Tanpa layer, aturan ini selalu menang dan input jadi bergaris ganda. */
+@layer base {
+  /* Semua elemen yang bisa diklik memakai kursor tangan */
+  button:not(:disabled),
+  a,
+  [role="button"],
+  label {
+    cursor: pointer;
+  }
 
-/* Garis fokus jelas untuk pengguna keyboard */
-:focus-visible {
-  outline: 2px solid #60a5fa;
-  outline-offset: 2px;
-}
+  /* Garis fokus jelas untuk pengguna keyboard */
+  :focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-    animation: none !important;
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      animation: none !important;
+    }
   }
 }
 

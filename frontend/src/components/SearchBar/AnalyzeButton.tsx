@@ -8,7 +8,7 @@ export default function AnalyzeButton({ loading }: AnalyzeButtonProps) {
     <button
       type="submit"
       disabled={loading}
-      className="shrink-0 rounded-lg bg-accent px-6 py-3 font-medium text-white hover:bg-accent-hover disabled:cursor-wait disabled:opacity-60"
+      className="shrink-0 rounded-lg bg-accent px-5 py-2.5 font-medium text-white hover:bg-accent-hover disabled:cursor-wait disabled:opacity-60"
     >
       {loading ? "Menganalisis..." : "Analisis"}
     </button>
