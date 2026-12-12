@@ -18,15 +18,11 @@ export default function AnalysisSummarryCard({ hasil }: { hasil: AnalyzeResult }
             </div>
 
             <div className="mt-4">
-                <h3 className="text-lg font-semibold">Ringkasan Analisis</h3>
+                <h3 className="text-lg font-semibold">Ringkasan</h3>
                 <p className="mt-3 leading-7 text-ink-muted">
-                    Model memperkirakan peluang URL ini phishing sebesar{" "}
-                    <b>{(hasil.probability * 100).toFixed(1)}%</b>, sehingga dinilai{" "}
+                    Peluang phishing <b>{(hasil.probability * 100).toFixed(1)}%</b>, jadi dinilai{" "}
                     <b>{phishing ? "phishing" : "aman"}</b> (ambang 50%).
-                    {alasan.length > 0 && (
-                        <> Faktor yang paling {phishing ? "mendorong ke phishing" : "mendorong ke aman"}:{" "}
-                        {alasan.join(", ")}.</>
-                    )}
+                    {alasan.length > 0 && <> Faktor utama: {alasan.join(", ")}.</>}
                 </p>
             </div>
         </>

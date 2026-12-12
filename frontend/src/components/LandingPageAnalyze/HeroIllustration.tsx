@@ -32,7 +32,7 @@ export default function HeroIllustration() {
                 ))}
             </ul>
             <p className="mt-4 text-xs text-ink-subtle">
-                Batang merah = ciri yang mendorong ke phishing (poin persen).
+                Merah = mendorong ke phishing.
             </p>
         </figure>
     );

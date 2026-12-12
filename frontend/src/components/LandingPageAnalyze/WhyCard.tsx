@@ -12,31 +12,31 @@ export const WhyCardData : WhyCardProps[] = [
     {
         icon : <ChatIcon />,
         title : "Mudah dipahami",
-        description : "Nama ciri ditulis dengan bahasa sehari-hari, bukan istilah teknis."
+        description : "Tanpa istilah teknis."
     },
     {
         icon : <EyeIcon />,
         title : "Transparan",
-        description : "Anda bisa melihat ciri mana yang membuat skor naik atau turun."
+        description : "Terlihat ciri yang menaikkan atau menurunkan skor."
     },
     {
         icon : <LockIcon />,
         title : "Menjaga privasi",
-        description : "URL tidak disimpan dan websitenya tidak dikunjungi."
+        description : "URL tidak disimpan dan tidak dibuka."
     },
     {
         icon : <BookIcon />,
         title : "Edukatif",
-        description : "Setiap hasil mengajarkan ciri-ciri URL yang patut dicurigai."
+        description : "Belajar mengenali URL yang mencurigakan."
     },
 ]
 
 // Fakta resmi model (CLAUDE.md bagian 8). Jangan diubah tanpa evaluasi ulang.
 const FAKTA = [
     { angka: "235.370", label: "URL di dataset PhiUSIIL" },
-    { angka: "11", label: "ciri yang dihitung dari teks URL" },
-    { angka: "0,518", label: "F1 phishing (split per domain, rata-rata 5 percobaan)" },
-    { angka: "0,427", label: "recall: sekitar 4 dari 10 URL phishing tertangkap" },
+    { angka: "11", label: "ciri dari teks URL" },
+    { angka: "0,518", label: "F1 phishing (split per domain)" },
+    { angka: "0,427", label: "recall: ±4 dari 10 phishing tertangkap" },
 ]
 
 export default function WhyCard () {
@@ -70,8 +70,7 @@ export default function WhyCard () {
                         ))}
                     </dl>
                     <p className="mt-8 border-t border-line pt-5 text-sm leading-6 text-ink-subtle">
-                        Skor ini sengaja diukur dengan cara yang ketat supaya jujur. Model masih bisa keliru,
-                        jadi baca juga bagian keterbatasan di halaman Tentang.
+                        Diukur dengan cara ketat supaya jujur. Model tetap bisa keliru.
                     </p>
                 </div>
             </div>

@@ -10,13 +10,12 @@ export default function ShapChart({ hasil }: { hasil: AnalyzeResult }) {
     return (
         <section className="relative w-full rounded-2xl border border-line bg-surface p-6 text-left lg:p-8">
             <GlowBorder />
-            <h2 className="text-2xl font-bold text-ink">Kenapa model memutuskan begini?</h2>
-            <p className="mt-1 text-sm text-ink-subtle">Penjelasan per ciri dengan metode SHAP</p>
+            <h2 className="text-2xl font-bold text-ink">Kenapa hasilnya begini?</h2>
+            <p className="mt-1 text-sm text-ink-subtle">Penjelasan per ciri (SHAP)</p>
             <p className="mt-4 max-w-3xl text-ink-muted leading-7">
-                Model mulai dari peluang phishing rata-rata <b>{pct(hasil.base_value)}</b>. Tiap fitur lalu
-                menambah atau mengurangi peluang itu, sampai akhirnya menjadi <b>{pct(hasil.probability)}</b>.
-                Batang <span className="font-semibold text-danger">merah</span> mendorong ke phishing,
-                batang <span className="font-semibold text-safe">hijau</span> mendorong ke aman.
+                Dari rata-rata <b>{pct(hasil.base_value)}</b>, tiap ciri menaikkan atau menurunkan peluang
+                hingga <b>{pct(hasil.probability)}</b>. <span className="font-semibold text-danger">Merah</span> ke
+                phishing, <span className="font-semibold text-safe">hijau</span> ke aman.
             </p>
 
             <div className="mt-6 space-y-4 sm:space-y-3">
@@ -59,7 +58,7 @@ export default function ShapChart({ hasil }: { hasil: AnalyzeResult }) {
                 <span>← ke aman</span>
                 <span>ke phishing →</span>
             </div>
-            <p className="mt-4 text-xs text-ink-subtle">Arahkan kursor atau ketuk nama ciri untuk melihat artinya.</p>
+            <p className="mt-4 text-xs text-ink-subtle">Ketuk atau arahkan kursor ke nama ciri untuk melihat artinya.</p>
         </section>
     );
 }

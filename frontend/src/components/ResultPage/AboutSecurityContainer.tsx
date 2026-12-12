@@ -5,17 +5,17 @@ const KARTU = [
     {
         icon: <MailAlertIcon className="h-7 w-7" />,
         title: "Apa itu phishing?",
-        description: "Penipuan lewat situs tiruan yang meniru bank atau layanan terkenal untuk mencuri kata sandi dan data pribadi.",
+        description: "Situs tiruan yang mencuri kata sandi atau data pribadi.",
     },
     {
         icon: <BarsIcon className="h-7 w-7" />,
         title: "Apa itu SHAP?",
-        description: "Metode yang membagi keputusan model menjadi sumbangan tiap ciri, sehingga alasannya bisa dibaca manusia.",
+        description: "Cara membaca sumbangan tiap ciri pada keputusan model.",
     },
     {
         icon: <AlertIcon className="h-7 w-7" />,
         title: "Kapan model bisa keliru?",
-        description: "Situs asli dengan subdomain (misalnya docs.) atau angka di path kadang dinilai lebih mencurigakan.",
+        description: "Subdomain atau angka di path bisa membuat situs asli tampak curiga.",
     },
 ];
 

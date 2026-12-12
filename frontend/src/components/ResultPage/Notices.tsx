@@ -20,24 +20,20 @@ export default function Notices({ hasil }: { hasil: AnalyzeResult }) {
         <div className="space-y-4 text-left">
             {peringatSubdomain && (
                 <div className="rounded-2xl border border-warn-line bg-warn-tint p-5 text-warn-soft">
-                    <p className="font-semibold">Peringatan: subdomain ikut menaikkan risiko</p>
+                    <p className="font-semibold">Subdomain ikut menaikkan skor</p>
                     <p className="mt-1 leading-7">
-                        Fitur <b>jumlah subdomain</b> menambah peluang phishing sebesar {sub.poin.toFixed(0)} poin.
-                        Model belajar dari data latih yang URL aslinya hampir tidak punya subdomain selain
-                        &quot;www.&quot; (yang sudah diabaikan), jadi situs asli dengan subdomain seperti{" "}
-                        <code>mail.</code> atau <code>docs.</code> bisa ikut dinilai mencurigakan. Periksa
-                        nama domain utamanya, jangan hanya percaya angka ini.
+                        +{sub.poin.toFixed(0)} poin dari subdomain. Situs asli seperti <code>mail.</code> atau{" "}
+                        <code>docs.</code> sering ikut dicurigai. Periksa nama domain utamanya.
                     </p>
                 </div>
             )}
 
             {peringatAngka && (
                 <div className="rounded-2xl border border-warn-line bg-warn-tint p-5 text-warn-soft">
-                    <p className="font-semibold">Peringatan: angka di URL ikut menaikkan risiko</p>
+                    <p className="font-semibold">Angka di URL ikut menaikkan skor</p>
                     <p className="mt-1 leading-7">
-                        Fitur <b>jumlah angka</b> menambah peluang phishing sebesar {angka.poin.toFixed(0)} poin
-                        (terhitung {angka.nilai} angka). Angka di path situs asli, misalnya{" "}
-                        <code>/docs/3/</code> atau nomor artikel, bisa membuat model keliru.
+                        +{angka.poin.toFixed(0)} poin dari {angka.nilai} angka. Angka di path situs asli (misalnya{" "}
+                        <code>/docs/3/</code>) bisa membuat model keliru.
                     </p>
                 </div>
             )}
@@ -53,14 +49,10 @@ export function Disclaimer() {
         <div className="rounded-2xl border border-line bg-surface p-5 text-sm text-ink-muted">
             <p className="font-semibold text-ink">Catatan penting</p>
             <p className="mt-1 leading-7">
-                Hasil ini hanyalah perkiraan model dan bisa salah, terutama untuk URL asli yang memiliki
-                path (misalnya <code>/login</code>) atau subdomain. Model hanya membaca teks URL, tidak
-                membuka websitenya. Awalan &quot;www.&quot; diabaikan saat analisis. Gunakan hasil ini sebagai
-                bahan pertimbangan, bukan kepastian.
+                Ini perkiraan model dan bisa salah, terutama untuk URL dengan path (misalnya{" "}
+                <code>/login</code>) atau subdomain. Hanya teks URL yang dibaca, awalan &quot;www.&quot; diabaikan.
             </p>
-            <p className="mt-2 leading-7">
-                URL yang Anda masukkan <b>tidak disimpan</b> dan tidak dikunjungi.
-            </p>
+            <p className="mt-2 leading-7">URL tidak disimpan dan tidak dibuka.</p>
         </div>
     );
 }

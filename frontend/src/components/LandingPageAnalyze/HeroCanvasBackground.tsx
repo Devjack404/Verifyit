@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
 // Diadaptasi dari Aceternity UI "canvas-reveal-effect-demo-3":
@@ -8,24 +8,44 @@ const CanvasRevealEffect = lazy(() =>
     import("../ui/canvas-reveal-effect").then((m) => ({ default: m.CanvasRevealEffect }))
 );
 
+// Berapa lama efek tetap tampil setelah kursor keluar dari hero
+const JEDA_SEBELUM_PUDAR_MS = 800;
+
 const kurangiGerak =
     typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export default function HeroCanvasBackground({ children }: { children: ReactNode }) {
     const [hovered, setHovered] = useState(false);
+    const timerTutup = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    // Kursor masuk: batalkan rencana menutup, tampilkan efek
+    const masuk = () => {
+        if (timerTutup.current) clearTimeout(timerTutup.current);
+        timerTutup.current = null;
+        setHovered(true);
+    };
+    // Kursor keluar: tunggu sebentar dulu, baru efek memudar pelan (tidak hilang mendadak)
+    const keluar = () => {
+        if (timerTutup.current) clearTimeout(timerTutup.current);
+        timerTutup.current = setTimeout(() => setHovered(false), JEDA_SEBELUM_PUDAR_MS);
+    };
+    useEffect(() => () => {
+        if (timerTutup.current) clearTimeout(timerTutup.current);
+    }, []);
 
     return (
         <section
-            onMouseEnter={() => setHovered(true)}
-            onMouseLeave={() => setHovered(false)}
+            onMouseEnter={masuk}
+            onMouseLeave={keluar}
             className="relative overflow-hidden border-b border-line bg-black"
         >
             <AnimatePresence>
                 {hovered && !kurangiGerak && (
                     <motion.div
+                        key="efek-titik"
                         initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
+                        animate={{ opacity: 1, transition: { duration: 0.5, ease: "easeOut" } }}
+                        exit={{ opacity: 0, transition: { duration: 1.2, ease: "easeInOut" } }}
                         className="absolute inset-0 h-full w-full"
                         aria-hidden="true"
                     >

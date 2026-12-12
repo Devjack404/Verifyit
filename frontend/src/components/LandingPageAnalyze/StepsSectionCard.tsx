@@ -11,15 +11,15 @@ export const stepsCardData : StepsCardProps [] = [
     {
         icon : <ClipboardIcon className="h-7 w-7 text-accent-text" />,
         title : "1. Tempel URL",
-        description : "Salin alamat website yang Anda ragukan, lalu tempel di kotak analisis."
+        description : "Salin alamat yang Anda ragukan."
     },   {
         icon : <CpuIcon className="h-7 w-7 text-accent-text" />,
         title : "2. Model menghitung",
-        description : "Teks URL diubah menjadi 11 angka, lalu model Random Forest menghitung peluang phishing."
+        description : "11 ciri dihitung, lalu Random Forest menilai."
     },   {
         icon : <ListCheckIcon className="h-7 w-7 text-accent-text" />,
         title : "3. Baca alasannya",
-        description : "Lihat persentase, ciri yang paling berpengaruh, dan saran keamanannya."
+        description : "Lihat skor, alasan, dan saran."
     },
 ]
 

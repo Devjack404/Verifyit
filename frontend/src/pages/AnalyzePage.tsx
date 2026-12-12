@@ -15,8 +15,7 @@ export default function AnalyzePage() {
       <h1 className="text-center text-4xl font-bold text-ink lg:text-5xl">Analisis URL</h1>
 
       <p className="mt-4 max-w-2xl text-center text-lg leading-8 text-ink-muted">
-        Tempel alamat website yang Anda ragukan. Model akan menghitung peluang phishing dan
-        menunjukkan alasannya.
+        Tempel alamat yang Anda ragukan, lalu lihat skor dan alasannya.
       </p>
 
       <div className="mt-12 w-full max-w-2xl">
@@ -24,8 +23,7 @@ export default function AnalyzePage() {
       </div>
 
       <p className="mt-8 max-w-2xl text-center text-sm text-ink-subtle">
-        URL yang Anda masukkan <b>tidak disimpan</b> dan <b>tidak dikunjungi</b>. Aplikasi hanya
-        membaca teks URL untuk menghitung hasilnya.
+        URL tidak disimpan dan tidak dibuka. Hanya teksnya yang dibaca.
       </p>
     </div>
     </DotBackground>

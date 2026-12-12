@@ -5,14 +5,14 @@ export default function AdviceContainer({ hasil }: { hasil: AnalyzeResult }) {
   const phishing = hasil.label === "phishing";
   const saran = phishing
     ? [
-        "Jangan masukkan kata sandi, data kartu, atau data pribadi di situs ini.",
-        "Jangan klik tautan dari pesan yang tidak dikenal.",
-        "Buka situs resminya lewat alamat yang Anda ketik sendiri.",
+        "Jangan isi kata sandi atau data pribadi di sini.",
+        "Jangan klik tautan dari pesan tak dikenal.",
+        "Buka situs resmi dengan mengetik alamatnya sendiri.",
       ]
     : [
-        "Model tidak menemukan tanda kuat phishing, tetapi tidak ada jaminan.",
-        "Tetap periksa ejaan alamat situs dengan teliti.",
-        "Gunakan kata sandi unik dan aktifkan verifikasi dua langkah (2FA).",
+        "Tidak ada tanda kuat phishing, tapi bukan jaminan.",
+        "Tetap cek ejaan alamatnya.",
+        "Pakai kata sandi unik dan aktifkan 2FA.",
       ];
 
   return (

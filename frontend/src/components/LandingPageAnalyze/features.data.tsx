@@ -14,7 +14,7 @@ export const features : FeatureProps[] =  [
     {
         title : "Cukup dari teks URL",
         description :
-            "Model membaca 11 ciri dari teks alamat, misalnya panjang domain, tanda strip, dan akhiran domain. Website tidak dibuka sama sekali.",
+            "Model membaca 11 ciri dari teks alamat. Website tidak dibuka.",
         icon : <LinkIcon />,
         iconClassName : "bg-surface-2 text-accent-text",
         gridClassName : "md:col-span-3",
@@ -22,7 +22,7 @@ export const features : FeatureProps[] =  [
     {
         title : "Peluang phishing",
         description :
-            "Hasilnya berupa persentase 0 sampai 100%. Jika 50% atau lebih, URL dinilai phishing.",
+            "Skor 0–100%. Mulai 50%, URL dinilai phishing.",
         icon : <GaugeIcon />,
         iconClassName : "bg-surface-2 text-accent-text",
         gridClassName : "md:col-span-3",
@@ -30,7 +30,7 @@ export const features : FeatureProps[] =  [
     {
         title : "Alasan yang terlihat",
         description :
-            "Grafik SHAP menunjukkan ciri mana yang mendorong hasil ke phishing dan mana yang ke aman.",
+            "Grafik SHAP menunjukkan ciri yang paling berpengaruh.",
         icon : <BarsIcon />,
         iconClassName : "bg-surface-2 text-accent-text",
         gridClassName : "md:col-span-2",
@@ -38,7 +38,7 @@ export const features : FeatureProps[] =  [
     {
         title : "Saran langkah berikutnya",
         description :
-            "Setiap hasil disertai saran singkat tentang apa yang sebaiknya Anda lakukan.",
+            "Tiap hasil disertai saran singkat.",
         icon : <AdviceIcon />,
         iconClassName : "bg-surface-2 text-accent-text",
         gridClassName : "md:col-span-2",
@@ -46,7 +46,7 @@ export const features : FeatureProps[] =  [
     {
         title : "Terbuka soal keterbatasan",
         description :
-            "Halaman Tentang menjelaskan kapan model sering keliru, misalnya untuk subdomain dan URL yang punya path.",
+            "Kapan model sering keliru dijelaskan di halaman Tentang.",
         icon : <BookIcon />,
         iconClassName : "bg-surface-2 text-accent-text",
         gridClassName : "md:col-span-2",

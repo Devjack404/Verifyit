@@ -9,18 +9,17 @@ export default function HeroSection () {
 
                 <div className="w-full min-w-0 flex-1">
                     <h1 className="text-4xl font-bold leading-tight text-white lg:text-5xl">
-                        Cek URL phishing, lengkap dengan alasannya
+                        Cek URL phishing, lihat alasannya
                     </h1>
                     <p className="mt-5 max-w-xl text-lg leading-8 text-ink-muted">
-                        VerifyIt XAI menebak apakah sebuah URL phishing dari teks alamatnya saja, lalu
-                        menunjukkan ciri mana yang membuat model curiga.
+                        Tempel URL. Model menilai phishing atau aman, lalu menunjukkan alasannya.
                     </p>
 
                     <div className="mt-8">
                         <SearchBar />
                     </div>
                     <p className="mt-3 text-sm text-ink-subtle">
-                        URL tidak disimpan dan websitenya tidak dibuka.
+                        URL tidak disimpan dan tidak dibuka.
                     </p>
                 </div>
 
