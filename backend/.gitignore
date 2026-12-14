@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+
+# Model besar (>100 MB), simpan di Google Drive, jangan di-commit
+*.joblib

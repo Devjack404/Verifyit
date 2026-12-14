@@ -1,2 +1,75 @@
 @import "tailwindcss";
-@import url('https://cdn-uicons.flaticon.com/4.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css')
+/* Font Google Sans (lisensi OFL, bebas pakai), disimpan lokal lewat paket npm, bukan CDN.
+   Hanya versi tegak dengan bobot 400–700; browser cukup mengunduh huruf Latin (~36 KB). */
+@import "@fontsource-variable/google-sans/wght.css";
+
+/* Aplikasi ini selalu bertema gelap. Varian dark: dibuat mengikuti class "dark" di <html>
+   (bukan pengaturan sistem), jadi komponen Aceternity yang memakai dark: selalu tampil gelap. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Aturan dasar ditaruh di @layer base supaya class Tailwind (misalnya outline-none)
+   tetap bisa menimpanya. Tanpa layer, aturan ini selalu menang dan input jadi bergaris ganda. */
+@layer base {
+  /* Semua elemen yang bisa diklik memakai kursor tangan */
+  button:not(:disabled),
+  a,
+  [role="button"],
+  label {
+    cursor: pointer;
+  }
+
+  /* Garis fokus jelas untuk pengguna keyboard */
+  :focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+/* ===== Palet gelap VerifyIt XAI =====
+   Semua warna aplikasi diambil dari sini, jadi cukup ubah di satu tempat.
+   Kontras teks sudah dicek (WCAG AA, minimal 4,5 : 1). */
+@theme {
+  --font-sans: "Google Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: #09090b;          /* latar halaman */
+  --color-surface: #131318;     /* kartu */
+  --color-surface-2: #1c1c23;   /* kotak di dalam kartu, input, jalur grafik */
+  --color-line: #2a2a33;        /* garis tepi */
+
+  --color-ink: #f4f4f5;         /* teks utama */
+  --color-ink-muted: #a1a1aa;   /* teks biasa / penjelasan */
+  --color-ink-subtle: #8b8b96;  /* teks kecil: tanggal, catatan */
+
+  --color-accent: #2563eb;      /* tombol utama (teks putih di atasnya) */
+  --color-accent-hover: #3b82f6;
+  --color-accent-text: #60a5fa; /* link dan ikon biru di latar gelap */
+  --color-violet: #a78bfa;      /* aksen kedua, serasi dengan titik canvas */
+
+  --color-danger: #f87171;      /* teks phishing */
+  --color-danger-bar: #ef4444;  /* batang / cincin phishing */
+  --color-danger-tint: #2a1215; /* latar kotak phishing */
+  --color-danger-soft: #fca5a5;
+
+  --color-safe: #4ade80;        /* teks aman */
+  --color-safe-bar: #22c55e;
+  --color-safe-tint: #0f2417;
+  --color-safe-soft: #86efac;
+
+  --color-warn-tint: #2a2109;   /* kotak peringatan */
+  --color-warn-line: #713f12;
+  --color-warn-soft: #fde68a;
+  --color-warn: #fbbf24;        /* teks/angka zona "Perlu dicek" */
+  --color-warn-bar: #f59e0b;    /* cincin zona "Perlu dicek" */
+}
+
+html {
+  color-scheme: dark;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+}

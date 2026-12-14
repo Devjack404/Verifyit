@@ -1,35 +1,16 @@
-type analyzeButtonProps = {
-    url : string
+type AnalyzeButtonProps = {
+  loading: boolean;
+};
+
+// Tombol kirim form: bisa diklik atau dipicu tombol Enter
+export default function AnalyzeButton({ loading }: AnalyzeButtonProps) {
+  return (
+    <button
+      type="submit"
+      disabled={loading}
+      className="shrink-0 rounded-lg bg-accent px-5 py-2.5 font-medium text-white hover:bg-accent-hover disabled:cursor-wait disabled:opacity-60"
+    >
+      {loading ? "Menganalisis..." : "Analisis"}
+    </button>
+  );
 }
-
-export default function AnalyzeButton ({url } : analyzeButtonProps){
-    const handleAnalyze = async () => {
-        console.log("URL : ", url);
-        
-        
-        const responseDataAnalyze = await fetch ("http://localhost:3000/api/analyze", {
-            method : "POST",
-            headers : {
-                "Content-type" : "application/json",
-            },
-            body : JSON.stringify({
-                url : url,
-            }),
-        });
-
-        const dataResult  = await responseDataAnalyze.json();
-
-        console.log(dataResult);
-    }
-
-    
-    return (
-        <button
-            onClick={handleAnalyze} 
-            className="bg-blue-800 py-3 px-8 rounded-lg text-white"
-        >
-            Analyze
-        </button>
-    );
-}
-

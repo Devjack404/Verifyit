@@ -1,28 +1,33 @@
-export default function AnalysisSummarryCard (){
+import { persen } from "../../lib/format";
+import type { AnalyzeResult } from "../../types/analyze";
+import { featureName } from "../../constants/featureNames";
+import { tingkatHasil } from "../../lib/putusan";
+
+// Ringkasan dalam bahasa awam + 3 faktor utama
+export default function AnalysisSummarryCard({ hasil }: { hasil: AnalyzeResult }) {
+    const phishing = hasil.label === "phishing";
+    const tingkat = tingkatHasil(hasil);
+    // 3 fitur paling berpengaruh yang searah dengan keputusan model
+    const alasan = hasil.shap
+        .filter((s) => (phishing ? s.contribution > 0 : s.contribution < 0))
+        .slice(0, 3)
+        .map((s) => featureName(s.feature).toLowerCase().replace("tld", "TLD").replace(" url", " URL"));
+
+    const kalimat = {
+        phishing: <>Peluang phishing <b>{persen(hasil.probability)}</b>. Model cukup yakin ini situs tiruan.</>,
+        cek: (
+            <>
+                Peluang phishing <b>{persen(hasil.probability)}</b>, dekat batas 50%. Model menilainya{" "}
+                <b>{phishing ? "phishing" : "aman"}</b>, tapi tidak yakin.
+            </>
+        ),
+        aman: <>Peluang phishing <b>{persen(hasil.probability)}</b>. Tidak ada tanda kuat phishing.</>,
+    }[tingkat];
+
     return (
-        <>
-            <div>
-                <p className="inline-block rounded-full bg-green-100 px-3 py-1 text-sm text-green-700">
-                    LOW RISK (SAFE)
-                </p>
-            </div>
-
-            <div className="p-4 mt-5 rounded-2xl bg-gray-100">
-                <h3 className="text-lg font-semibold">
-                    Analysis Summary
-                </h3>
-
-                <p className="mt-3 leading-7 w-100 text-gray-600">
-                    This domain shows strong security
-                    signals. It uses high-grade encryption,
-                    has a long-standing registration history,
-                    and no known associations with phishing
-                    or malware campaigns. You can browse
-                    and transact with confidence.
-                </p>
-            </div>
-
-
-        </>
+        <p className="leading-7 text-ink-muted">
+            {kalimat}
+            {alasan.length > 0 && <> Faktor utama: {alasan.join(", ")}.</>}
+        </p>
     );
 }

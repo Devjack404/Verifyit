@@ -1,4 +1,5 @@
 import type { FeatureProps } from "./features.data";
+import { GlowBorder } from "../ui/glowing-effect";
 
 interface FeatureCardProps {
     feature : FeatureProps;
@@ -9,7 +10,8 @@ export default function FeaturesCard({
 }: FeatureCardProps) {
     return (
         <article 
-            className={`rounded-2xl border border-gray-200 bg-wehite p-6 ${feature.gridClassName}`}>
+            className={`relative rounded-2xl border border-line bg-surface p-6 ${feature.gridClassName}`}>
+            <GlowBorder />
 
             <div 
                 className={`mb-4 flex h-10 w-10 items-center justify-center rounded-xl ${feature.iconClassName}`}
@@ -21,7 +23,7 @@ export default function FeaturesCard({
                 {feature.title}
             </h3>
 
-            <p className={`text-sm leading-6 text-gray-600`}>
+            <p className={`text-sm leading-6 text-ink-muted`}>
                 {feature.description}
             </p>
         </article>

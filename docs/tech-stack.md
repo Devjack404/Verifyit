@@ -1,30 +1,11 @@
 ## Frontend
-- React
-- TypeScript
-- Vite
+- React 19, TypeScript, Vite
 - React Router
-- Tailwind CSS
-- shadcn/ui
-- TanStack Query
-- React Hook Form
-- Zod
-- Lucide React
-  
+- Tailwind CSS 4
+
 ## Backend
-- Node.js
-- Express
-- TypeScript
+- Python 3.12, FastAPI, Uvicorn
+- scikit-learn 1.6.1 (Random Forest), SHAP 0.54.1
+- pandas 2.2.3, numpy 2.4.6, tldextract, joblib
 
-## Database
-MariaDb
-
-## ORM
-Drizzle ORM
-
-## Cache
-Redis
-
-## Deployment
-Docker
-GitHub Actions
-Nginx
+Versi library dikunci sama dengan Google Colab tempat model dilatih (lihat `backend/requirements.txt`).

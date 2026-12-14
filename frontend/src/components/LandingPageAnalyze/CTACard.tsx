@@ -1,27 +1,24 @@
+import { Link } from "react-router-dom";
+import SearchBar from "../SearchBar/SearchBar";
+
+// Penutup beranda: langsung bisa dipakai (search bar), satu aksi utama saja.
 export default function CTACard() {
     return (
-        <section className="px-50 pb-15">
-            <div className=" mx-auto w-full max-w-5xl rounded-3xl bg-blue-800 p-10 text-center">
-                
-                <h2 className="text-4xl font-bold text-white">
-                    Safe Browsing Starts Here
-                </h2>
+        <section className="border-t border-line px-6 py-20">
+            <div className="mx-auto w-full max-w-2xl text-center">
+                <h2 className="text-3xl font-bold text-ink">Ragu dengan sebuah link?</h2>
+                <p className="mt-3 text-lg text-ink-muted">Cek dulu sebelum klik. Gratis, tanpa daftar.</p>
 
-                <p className="mx-auto mt-3 max-w-2xl text-gray-300">
-                    Join thousands of users who verify before they click.
-                    Secure your digital life with VerifyIt's expert analysis tools.
-                </p>
-
-                <div className="mt-6 flex items-center justify-center gap-4">
-                    <button className="rounded-2xl bg-white px-4 py-2 font-semibold text-blue-800">
-                        Get Started Free
-                    </button>
-
-                    <button className="rounded-2xl border border-white bg-transparent px-4 py-2 text-white">
-                        View Documentation
-                    </button>
+                <div className="mt-8 text-left">
+                    <SearchBar inputId="url-input-penutup" />
                 </div>
 
+                <Link
+                    to="/about"
+                    className="mt-6 inline-block text-[0.9375rem] font-medium text-accent-text underline-offset-4 hover:underline"
+                >
+                    Pelajari cara kerjanya
+                </Link>
             </div>
         </section>
     )

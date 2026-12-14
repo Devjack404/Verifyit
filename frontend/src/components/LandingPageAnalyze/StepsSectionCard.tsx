@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import ShieldIcon from "../icons/ShieldIcon";
+import { ClipboardIcon, CpuIcon, ListCheckIcon } from "../icons/Icons";
 
 export interface StepsCardProps {
    icon : ReactNode,
@@ -9,17 +9,17 @@ export interface StepsCardProps {
 
 export const stepsCardData : StepsCardProps [] = [
     {
-        icon : <i className="fi fi-rr-paste text-blue-800"></i>,
-        title : "1. Paste a URL",
-        description : "Copy the website address you're curious about and paste it into our analyzer"
+        icon : <ClipboardIcon className="h-7 w-7 text-accent-text" />,
+        title : "1. Tempel URL",
+        description : "Salin alamat yang Anda ragukan."
     },   {
-        icon : <i className="fi fi-rr-assessment text-blue-800"></i>,
-        title : "2. Verify",
-        description : "Our engine runs deep scans across global security databases and site metadata."
+        icon : <CpuIcon className="h-7 w-7 text-accent-text" />,
+        title : "2. Model menghitung",
+        description : "11 ciri dihitung, lalu Random Forest menilai."
     },   {
-        icon : <i className="fi fi-rr-task-checklist text-blue-800"></i>,
-        title : "3. Understand Result",
-        description : "Receive a comprehensive trust report that tells you exactly what to expect."
+        icon : <ListCheckIcon className="h-7 w-7 text-accent-text" />,
+        title : "3. Baca alasannya",
+        description : "Lihat skor, alasan, dan saran."
     },
 ]
 
@@ -29,17 +29,17 @@ function StepCard({icon, title, description}: StepsCardProps) {
         <div className="relative z-10 flex flex-1 flex-col items-center text-center">
 
             {/* Icon */}
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white shadow-md">
+            <div className="flex h-16 w-16 items-center justify-center rounded-full border border-line bg-surface">
                 {icon}
             </div>
 
             {/* Title  */}
-            <h3 className="mt-5 text-xl font-semibold text-gray-900">
+            <h3 className="mt-5 text-xl font-semibold text-ink">
                 {title}
             </h3>
 
             {/* Description */}
-            <p className="mt-4 max-w-xs text-sm leading-6 text-gray-600">
+            <p className="mt-3 max-w-xs text-base leading-7 text-ink-muted">
                 {description}
             </p> 
         </div>
@@ -50,15 +50,15 @@ export default function StepsSection() {
   return (
     <section className="px-6 py-16">
 
-        <h2 className="text-center text-3xl font-bold text-gray-900">
-            Three steps to safety
+        <h2 className="text-center text-3xl font-bold text-ink">
+            Cara kerjanya
         </h2>
 
         {/* Cards */}
         <div className="relative mx-auto mt-14 flex max-w-5xl flex-col gap-12 md:flex-row md:gap-8" >
             
             {/* Dashed line */}
-            <div className="absolute left-[16.67%] right-[16.67%] top-8 hidden border-t-2 border-dashed border-gray-300 md:block" />
+            <div className="absolute left-[16.67%] right-[16.67%] top-8 hidden border-t-2 border-dashed border-line md:block" />
 
             {stepsCardData.map((step) => (
                 <StepCard

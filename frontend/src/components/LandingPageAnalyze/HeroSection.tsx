@@ -1,37 +1,48 @@
 import SearchBar from "../SearchBar/SearchBar"
+import HeroIllustration from "./HeroIllustration"
+import HeroCanvasBackground from "./HeroCanvasBackground"
+import { TypewriterEffect } from "../ui/typewriter-effect"
+
+// Judul hero diketik huruf per huruf; kata "alasannya" diberi warna aksen
+const JUDUL = [
+    { text: "Cek", className: "text-white" },
+    { text: "URL", className: "text-white" },
+    { text: "phishing,", className: "text-white" },
+    { text: "lihat", className: "text-white" },
+    { text: "alasannya", className: "text-accent-text" },
+]
 
 export default function HeroSection () {
     return (
-        <section className="bg-gray-50 p-10">
-            <div className="flex flex-row items-center justify-between gap-10">
+        <HeroCanvasBackground>
+            <div className="mx-auto flex max-w-6xl flex-col gap-12 lg:flex-row lg:items-center px-6 py-16 lg:py-24">
 
-                {/* LEFT CONTENT */}
-                <div className="flex-1">
-                    <h1 className="font-bold text-4xl">Verify Website trust with VerfyIt</h1>
-                    <p className="mt-4 text-lg text-gray-600">
-                        Don't let deceptive websites compromise your security. Our AI-
-                        driven engine provides instant clarity on site safety, transparency,
-                        and reputation.
+                <div className="w-full min-w-0 flex-1">
+                    <h1>
+                        {/* Teks lengkap untuk pembaca layar; versi animasi di bawah disembunyikan dari mereka */}
+                        <span className="sr-only">Cek URL phishing, lihat alasannya</span>
+                        <TypewriterEffect
+                            words={JUDUL}
+                            className="text-left text-4xl leading-tight lg:text-5xl"
+                            cursorClassName="h-8 bg-accent-text align-[-0.15em] lg:h-10"
+                        />
+                    </h1>
+                    <p className="mt-5 max-w-xl text-lg leading-8 text-ink-muted">
+                        Tempel URL. Model menilai phishing atau aman, lalu menunjukkan alasannya.
                     </p>
 
-                    <div className="mt-6">
+                    <div className="mt-8">
                         <SearchBar />
                     </div>
+                    <p className="mt-3 text-sm text-ink-subtle">
+                        URL tidak disimpan dan tidak dibuka.
+                    </p>
                 </div>
 
-
-                {/* RIGTH IMAGE  */}
-                <div className="flex-1">
-                    <img 
-                        src="https://i.pinimg.com/1200x/81/5e/06/815e06f77247d1c8fc341ba3b8552cfc.jpg" 
-                        alt="Web Analyze Ilustration"
-                        className="w-full rounded-2xl"
-                    >
-                    </img>       
-                    
-                </div> 
-                
+                <div className="mx-auto w-full max-w-md flex-1">
+                    <HeroIllustration />
+                </div>
             </div>
-       </section>
+       </HeroCanvasBackground>
   )
 }

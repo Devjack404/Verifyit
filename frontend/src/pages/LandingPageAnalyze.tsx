@@ -1,13 +1,13 @@
 import HeroSectionContainer from "../components/LandingPageAnalyze/HeroSectionContainer"
-import FeaturesSectionContainer from "../components/LandingPageAnalyze/FeaturesSectionContainer"
 import StepsSectionContainer from "../components/LandingPageAnalyze/StepsSectionContainer";
 import WhyContainer from "../components/LandingPageAnalyze/WhyContainer";
 
+// Urutan beranda: hero -> cara kerja -> yang didapat + angka model -> penutup dengan search bar.
+// (Bagian "Apa yang dilakukan" digabung ke WhyCard supaya tidak mengulang isi.)
 export default function LandingPageAnalyze (){
     return (
-        <>   
-            <HeroSectionContainer />           
-            <FeaturesSectionContainer />
+        <>
+            <HeroSectionContainer />
             <StepsSectionContainer />
             <WhyContainer />
         </>

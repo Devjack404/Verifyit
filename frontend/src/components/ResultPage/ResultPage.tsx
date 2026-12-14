@@ -1,42 +1,41 @@
 import AnalysisSummarryContainer from "./AnalysisSummaryContainer";
 import AdviceContainer from "./AdviceContainer";
-import AnalysisIndicatorsContainer from "./AnalysisIndicatorsContainer";
+import ShapChart from "./ShapChart";
+import Notices, { Disclaimer } from "./Notices";
 import UrlChecker from "./UrlChecker";
-import AboutSecurityContainer from "./AboutSecurityContainer";
 
-export default function ResultPage (){
+import type { AnalyzeResult } from "../../types/analyze";
+import { motion, useReducedMotion } from "motion/react";
+
+type ResultPageProps = {
+    hasil : AnalyzeResult;
+    dateTime : string;
+}
+
+// Urutan baca: putusan dan skor, saran, peringatan, alasan (SHAP), catatan singkat, lalu cek URL lain.
+// (Tiga kartu "Pelajari lebih lanjut" diganti satu tautan di catatan, karena semuanya menuju halaman Tentang.)
+export default function ResultPage ({hasil, dateTime}: ResultPageProps){
+    const kurangiGerak = useReducedMotion();
+    // Halaman muncul pelan dari layar gelap (sambungan dari animasi proses analisis)
     return (
-        <div className="w-full max-w-7xl">
-            {/* Analysis Summary Container */}
-            <div className="w-full gap-10 flex pt-10 items-stretch">
-
-                {/* left container  */}
-                <div className="flex-1">
-                    <AnalysisSummarryContainer />
-                </div>
-
-                {/* Right Container */}
-                <div className="flex w-96 shrink-0">
-                    <AdviceContainer />
-                </div>
-
+        <motion.div
+            initial={kurangiGerak ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full max-w-7xl space-y-5 pb-16 pt-4 sm:space-y-6 sm:pt-8"
+        >
+            <div className="grid gap-5 sm:gap-6 lg:grid-cols-[1fr_22rem]">
+                <AnalysisSummarryContainer hasil={hasil} dateTime={dateTime} />
+                <AdviceContainer hasil={hasil} />
             </div>
 
-            {/* Analysis Indicator Container */}
+            <Notices hasil={hasil} />
 
-            <h2 className="font-bold mt-15 text-2xl">Analysis Indicator</h2>
-            <div className="text-left">
-                <AnalysisIndicatorsContainer />
-            </div>
+            <ShapChart hasil={hasil} />
 
-            <div>
-                <UrlChecker /> 
-            </div>
-            
-            <h2 className="mt-20 font-bold text-2xl">Learn More About Security</h2>
-            <div className="mt-10">
-                <AboutSecurityContainer />     
-            </div>        
-        </div>
+            <Disclaimer />
+
+            <UrlChecker />
+        </motion.div>
     );
 }

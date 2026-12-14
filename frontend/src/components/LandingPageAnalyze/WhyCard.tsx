@@ -1,5 +1,6 @@
 import { type ReactNode } from "react"
-import ShieldIcon from "../icons/ShieldIcon"
+import { AdviceIcon, BarsIcon, BookIcon, GaugeIcon } from "../icons/Icons"
+import { GlowBorder } from "../ui/glowing-effect"
 
 export interface WhyCardProps {
     icon : ReactNode,
@@ -7,73 +8,74 @@ export interface WhyCardProps {
     description : string,
 }
 
+// Satu bagian gabungan: apa yang didapat dari setiap analisis + angka model.
+// (Dulu ada dua bagian terpisah dengan isi yang saling mengulang.)
 export const WhyCardData : WhyCardProps[] = [
     {
-        icon : <i className="fi fi-rr-smile-beam text-blue-800"></i>,
-        title : "Easy to Understand",
-        description : "No complex jargon. We provide clear, plain-language insights."
+        icon : <GaugeIcon />,
+        title : "Peluang phishing",
+        description : "Skor 0–100%. Mulai 50%, URL dinilai phishing."
     },
     {
-        icon : <i className="fi fi-rr-transparency text-blue-800"></i>,
-        title : "Transparent",
-        description : "We show our work. See exactly why a score was assigned."
+        icon : <BarsIcon />,
+        title : "Alasan yang terlihat",
+        description : "Grafik SHAP menunjukkan ciri mana yang menaikkan atau menurunkan skor."
     },
     {
-        icon : <i className="fi fi-rr-lock text-blue-800"></i>,
-        title : "Privacy Friendly",
-        description : "Your searches are private. We never track your browsing history."
+        icon : <AdviceIcon />,
+        title : "Saran langkah berikutnya",
+        description : "Setiap hasil disertai saran singkat."
     },
     {
-        icon : <i className="fi fi-rr-head-side-thinking"></i>,
-        title : "Educational",
-        description : "Improve your security IQ with every single verification."
+        icon : <BookIcon />,
+        title : "Jujur soal batasan",
+        description : "Kapan model sering keliru dijelaskan di halaman Tentang."
     },
 ]
 
-
-
-
+// Fakta resmi model (CLAUDE.md bagian 8). Jangan diubah tanpa evaluasi ulang.
+const FAKTA = [
+    { angka: "235.370", label: "URL di dataset PhiUSIIL" },
+    { angka: "11", label: "ciri dari teks URL" },
+    { angka: "0,518", label: "F1 phishing (split per domain)" },
+    { angka: "0,427", label: "recall: ±4 dari 10 phishing tertangkap" },
+]
 
 export default function WhyCard () {
     return (
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-10 py-20 px-10 ">
-            <div className="flex-col mt-10">
-                <h2 className="text-left text-3xl font-medium text-gray-900">Built for the modern web, designed for humans</h2>
-                
-                <div className="mt-8 grid grid-cols-2 gap-5 ">
+        <section className="mx-auto max-w-6xl px-6 py-20">
+            <h2 className="text-3xl font-bold text-ink">Yang Anda dapat dari setiap analisis</h2>
+
+            <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-2">
+                {/* Kiri: 4 kartu */}
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     {WhyCardData.map((card) => (
-                        <div key={card.title} className="bg-gray-100 p-6 rounded-2xl">
-                            <div className="mb-4 text-blue-600">
-                                {card.icon}
-                            </div>
-
-                            <div>
-                                <div className="font-semibold text-lg text-gray-900">
-                                    {card.title}
-                                </div>
-
-                                <p className="mt-2 text-gray-600 leading-relaxed">
-                                    {card.description }
-                                </p>
-                            </div>
+                        <div key={card.title} className="relative rounded-2xl border border-line bg-surface p-6">
+                            <GlowBorder />
+                            <div className="mb-4 text-accent-text">{card.icon}</div>
+                            <h3 className="text-lg font-semibold text-ink">{card.title}</h3>
+                            <p className="mt-2 text-base leading-relaxed text-ink-muted">{card.description}</p>
                         </div>
-                    ))} 
- 
-
+                    ))}
                 </div>
-               
+
+                {/* Kanan: angka model, tingginya mengikuti kolom kiri */}
+                <div className="relative flex flex-col rounded-2xl border border-line bg-surface p-6 sm:p-8">
+                    <GlowBorder />
+                    <h3 className="text-xl font-semibold text-ink">Model dalam angka</h3>
+                    <dl className="mt-6 grid flex-1 grid-cols-2 content-center gap-x-6 gap-y-8">
+                        {FAKTA.map((f) => (
+                            <div key={f.label}>
+                                <dt className="text-3xl font-bold text-accent-text sm:text-4xl">{f.angka}</dt>
+                                <dd className="mt-2 text-[0.9375rem] leading-6 text-ink-muted">{f.label}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                    <p className="mt-8 border-t border-line pt-5 text-[0.9375rem] leading-6 text-ink-subtle">
+                        Diukur dengan cara ketat supaya jujur. Model tetap bisa keliru.
+                    </p>
+                </div>
             </div>
-
-            <div className="flex items-center">
-                <div className="rounded-[2rem] bg-blue-50 p-4">
-                   <img 
-                       src="https://i.pinimg.com/1200x/81/5e/06/815e06f77247d1c8fc341ba3b8552cfc.jpg" 
-                       alt="Web Analyze Ilustration"
-                       className="w-full rounded-2xl"
-                    />  
-                </div>
-           </div>
         </section>
     )
-    
 }
