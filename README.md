@@ -28,8 +28,12 @@ FastAPI (backend/main.py)
 
 ## Menjalankan di komputer sendiri
 
+> **Panduan lengkap untuk pemula di Windows (PowerShell, termasuk troubleshooting): [CARA_MENJALANKAN.txt](CARA_MENJALANKAN.txt)**
+
+Ringkasnya, butuh Git, Python 3.12 (3.11 sampai 3.13), dan Node.js 22 LTS (minimal 20.19).
+
 ### 1. Siapkan model
-File `backend/model_final.joblib` **tidak ada di GitHub** (ukurannya 124 MB). Salin dari Google Drive (`MyDrive/verifyit/model_final.joblib`) ke folder `backend/`. File `backend/features.py` sudah ada di repo.
+File `backend/model_final.joblib` **tidak ada di GitHub** (ukurannya 124 MB). Model ada di [folder Google Drive ini](https://drive.google.com/drive/folders/1FPGeHxd6D-ajaT30jf_qAe9mjW9YQPYK?usp=sharing). Setelah `pip install -r requirements.txt` di langkah 2, jalankan `python unduh_model.py` dari folder `backend/` untuk mengunduhnya otomatis (pakai gdown), atau unduh manual lalu taruh di `backend/`. File `backend/features.py` sudah ada di repo.
 
 ### 2. Backend
 Gunakan Python **3.12** (scikit-learn 1.6.1 belum mendukung Python 3.14).
@@ -39,6 +43,7 @@ cd backend
 python3.12 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+python unduh_model.py              # unduh model dari Google Drive (sekali saja)
 uvicorn main:app --reload --port 8000
 ```
 Dokumentasi API interaktif: http://localhost:8000/docs
@@ -47,8 +52,8 @@ Dokumentasi API interaktif: http://localhost:8000/docs
 ```bash
 cd frontend
 cp .env.example .env               # isi: VITE_API_URL=http://localhost:8000
-pnpm install
-pnpm dev
+pnpm install                       # atau: npm install
+pnpm dev                           # atau: npm run dev
 ```
 Buka http://localhost:5173
 

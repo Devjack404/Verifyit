@@ -5,6 +5,7 @@ Jalankan dari folder backend/:  uvicorn main:app --reload --port 8000
 """
 import ipaddress
 from contextlib import asynccontextmanager
+from pathlib import Path
 from urllib.parse import urlparse
 
 import joblib
@@ -19,13 +20,22 @@ import features  # noqa: F401  (dibutuhkan joblib untuk membuka PembuatFitur)
 AMBANG = 0.5  # peluang >= 0.5 -> phishing
 KELAS_PHISHING = 1
 
+# Path model dihitung dari lokasi file ini, jadi server tetap menemukan model
+# walaupun uvicorn dijalankan dari folder lain.
+PATH_MODEL = Path(__file__).resolve().parent / "model_final.joblib"
+
 state = {}
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Dimuat SEKALI saat server start
-    paket = joblib.load("model_final.joblib")
+    if not PATH_MODEL.exists():
+        raise RuntimeError(
+            f"Model tidak ditemukan: {PATH_MODEL}\n"
+            "Unduh dulu dengan: python unduh_model.py  (lihat CARA_MENJALANKAN.txt)"
+        )
+    paket = joblib.load(PATH_MODEL)
     state["model"] = paket["model"]
     state["pembuat"] = paket["pembuat"]
     state["explainer"] = shap.TreeExplainer(paket["model"])
@@ -37,7 +47,8 @@ app = FastAPI(title="VerifyIt XAI", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    # Frontend lokal di port berapa pun (Vite pindah ke 5174 dst. kalau 5173 terpakai)
+    allow_origin_regex=r"http://(localhost|127\.0\.0\.1):\d+",
     allow_methods=["*"],
     allow_headers=["*"],
 )

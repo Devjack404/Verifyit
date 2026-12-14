@@ -4,3 +4,4 @@ __pycache__/
 
 # Model besar (>100 MB), simpan di Google Drive, jangan di-commit
 *.joblib
+_unduhan_model/

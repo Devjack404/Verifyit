@@ -1,0 +1,389 @@
+==============================================================
+  CARA MENJALANKAN VERIFYIT XAI DI WINDOWS
+  (panduan untuk teman-teman yang mau uji coba)
+==============================================================
+
+VerifyIt adalah web pendeteksi URL phishing. Isinya dua bagian
+yang harus jalan BERSAMAAN di dua jendela PowerShell:
+
+  1. Backend  (Python, FastAPI)  -> http://localhost:8000
+  2. Frontend (React, Vite)      -> http://localhost:5173
+
+Model machine learning (model_final.joblib, sekitar 125 MB)
+TIDAK ada di GitHub karena terlalu besar. Model diunduh dari
+Google Drive (langkah 3).
+
+Perkiraan waktu: 15-30 menit (tergantung internet).
+
+Cara baca panduan ini:
+  - Semua perintah diketik di PowerShell.
+    Buka: tekan tombol Windows, ketik "PowerShell", Enter.
+  - Baris yang diawali "  >" adalah perintah. Ketik/tempel
+    TANPA tanda ">"-nya, lalu tekan Enter.
+  - Tempel di PowerShell = klik kanan (atau Ctrl + V).
+
+
+--------------------------------------------------------------
+LANGKAH 1. PASANG PROGRAM YANG DIBUTUHKAN (sekali saja)
+--------------------------------------------------------------
+
+a) Git for Windows
+   https://git-scm.com/download/win
+   Klik next-next saja, pilihan bawaan sudah oke.
+
+b) Python 3.12
+   https://www.python.org/downloads/windows/
+   Pilih "Windows installer (64-bit)" untuk versi 3.12.x.
+   PENTING:
+     - Di layar pertama installer, CENTANG
+       "Add python.exe to PATH", lalu klik "Install Now".
+     - Jangan pakai Python 3.14 (library model belum
+       mendukung). 3.11 atau 3.13 masih boleh, tapi paling
+       aman 3.12.
+     - Jangan pakai Python dari Microsoft Store.
+
+c) Node.js versi LTS (22 atau lebih baru)
+   https://nodejs.org/
+   Pilih "Windows Installer (.msi)". npm otomatis ikut.
+   Kalau ada pilihan "Tools for Native Modules", tidak perlu
+   dicentang.
+
+Setelah semua terpasang, TUTUP PowerShell lalu buka lagi
+(supaya PATH terbaru terbaca), kemudian cek:
+
+  > git --version
+  > py -3.12 --version
+  > node --version
+  > npm --version
+
+Kalau semuanya menampilkan nomor versi, lanjut.
+(Kalau ada yang error, lihat bagian TROUBLESHOOTING [12]
+dan [13].)
+
+Izinkan PowerShell menjalankan skrip (sekali saja, dibutuhkan
+untuk mengaktifkan virtual environment dan npm):
+
+  > Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+
+  Kalau ditanya, ketik Y lalu Enter.
+
+
+--------------------------------------------------------------
+LANGKAH 2. AMBIL KODE DARI GITHUB
+--------------------------------------------------------------
+
+  > cd $HOME\Documents
+  > git clone https://github.com/Devjack404/Verifyit.git
+  > cd Verifyit
+
+Project sekarang ada di folder:
+  C:\Users\<nama-kamu>\Documents\Verifyit
+
+
+--------------------------------------------------------------
+LANGKAH 3. SIAPKAN BACKEND + UNDUH MODEL  (PowerShell 1)
+--------------------------------------------------------------
+
+3.1 Masuk ke folder backend dan buat virtual environment
+    (lingkungan Python khusus project ini):
+
+  > cd $HOME\Documents\Verifyit\backend
+  > py -3.12 -m venv .venv
+
+3.2 Aktifkan virtual environment:
+
+  > .venv\Scripts\activate
+
+    Kalau berhasil, di awal baris muncul tulisan hijau
+    "(.venv)". Setiap buka PowerShell baru untuk backend,
+    perintah ini harus dijalankan lagi.
+
+3.3 Pasang library Python (butuh beberapa menit):
+
+  > python -m pip install --upgrade pip
+  > pip install -r requirements.txt
+
+3.4 Unduh model dari Google Drive.
+
+  CARA A (otomatis, disarankan):
+
+  > python unduh_model.py
+
+    Skrip ini memakai gdown untuk mengunduh folder Google
+    Drive lalu menaruh model_final.joblib di folder backend.
+    Kalau model sudah ada, skrip tidak mengunduh lagi.
+
+  CARA B (lewat browser, kalau cara A gagal):
+
+    1. Buka link ini di browser:
+       https://drive.google.com/drive/folders/1FPGeHxd6D-ajaT30jf_qAe9mjW9YQPYK?usp=sharing
+    2. Klik kanan file model_final.joblib, pilih Download.
+       (Kalau Google bilang file tidak bisa dipindai virus,
+       klik "Download anyway".)
+    3. Buka folder Downloads, pindahkan (cut-paste) file itu
+       ke folder:
+         C:\Users\<nama-kamu>\Documents\Verifyit\backend
+       sehingga sejajar dengan main.py dan features.py.
+       Pastikan namanya PERSIS "model_final.joblib"
+       (bukan "model_final (1).joblib"). Kalau Google
+       mengunduhnya sebagai .zip, klik kanan > Extract All
+       dulu, lalu ambil file .joblib-nya.
+
+    Atau pindahkan lewat PowerShell:
+    > Move-Item $HOME\Downloads\model_final.joblib .
+
+  Cek isi folder backend sekarang:
+
+  > dir
+
+    Harus ada: main.py, features.py, requirements.txt,
+    unduh_model.py, model_final.joblib (sekitar 129.000 KB),
+    dan folder .venv
+
+3.5 Jalankan backend:
+
+  > uvicorn main:app --port 8000
+
+    Tunggu sampai muncul tulisan:
+      Application startup complete.
+      Uvicorn running on http://127.0.0.1:8000
+    (Memuat model butuh beberapa detik.)
+
+    Kalau muncul jendela Windows Firewall, klik "Allow".
+
+    BIARKAN jendela PowerShell ini tetap terbuka. Kalau
+    ditutup, backend mati.
+
+3.6 Cek backend: buka di browser
+      http://localhost:8000/api/health
+    Harus tampil: {"status":"OK"}
+
+    Dokumentasi API interaktif (bisa coba langsung):
+      http://localhost:8000/docs
+
+
+--------------------------------------------------------------
+LANGKAH 4. SIAPKAN FRONTEND  (PowerShell 2, jendela BARU)
+--------------------------------------------------------------
+
+Buka jendela PowerShell BARU (yang pertama jangan ditutup):
+
+  > cd $HOME\Documents\Verifyit\frontend
+
+4.1 File pengaturan .env.
+    File frontend\.env sudah ada di repo dengan isi:
+      VITE_API_URL=http://localhost:8000
+    Tidak perlu diubah. Kalau file itu tidak ada, buat dari
+    contohnya:
+  > copy .env.example .env
+
+4.2 Pasang library JavaScript (butuh beberapa menit):
+
+  > npm install
+
+    Peringatan kuning "npm warn ..." boleh diabaikan selama
+    tidak ada tulisan "npm error".
+
+4.3 Jalankan frontend:
+
+  > npm run dev
+
+    Muncul tulisan seperti:
+      Local:   http://localhost:5173/
+    Biarkan jendela ini juga tetap terbuka.
+
+
+--------------------------------------------------------------
+LANGKAH 5. UJI COBA
+--------------------------------------------------------------
+
+1. Buka http://localhost:5173 di browser (Chrome/Edge).
+2. Klik menu "Analisis URL" (atau buka langsung
+   http://localhost:5173/analyze), tempel URL, lalu
+   jalankan analisis.
+3. Contoh URL untuk dicoba:
+
+   Kemungkinan dinilai AMAN:
+     https://www.google.com
+     https://github.com
+     https://wikipedia.org
+
+   Kemungkinan dinilai PHISHING (URL buatan, JANGAN dibuka
+   di browser, cukup ditempel ke VerifyIt):
+     http://paypal-secure-login-verify.xyz/account/update
+     http://192.168.10.5/bank/signin
+
+   URL tidak valid (harus muncul pesan error):
+     halo
+
+4. Halaman hasil menampilkan peluang phishing dan grafik
+   SHAP: fitur mana yang mendorong hasil ke arah phishing
+   atau aman.
+
+Catatan: model hanya membaca TEKS URL, websitenya tidak
+dibuka. Model bisa salah, misalnya untuk URL asli yang punya
+subdomain (docs.python.org) atau path seperti /login.
+Penjelasan lengkap ada di halaman /about di aplikasi.
+
+Uji API langsung tanpa frontend (opsional, di PowerShell):
+
+  > Invoke-RestMethod -Method Post -Uri http://localhost:8000/api/analyze -ContentType "application/json" -Body '{"url":"https://www.google.com"}'
+
+
+--------------------------------------------------------------
+MENJALANKAN LAGI DI LAIN HARI
+--------------------------------------------------------------
+
+Instalasi cukup sekali. Berikutnya cukup:
+
+  PowerShell 1 (backend):
+    > cd $HOME\Documents\Verifyit\backend
+    > .venv\Scripts\activate
+    > uvicorn main:app --port 8000
+
+  PowerShell 2 (frontend):
+    > cd $HOME\Documents\Verifyit\frontend
+    > npm run dev
+
+Untuk berhenti: tekan Ctrl + C di masing-masing jendela.
+
+Ambil versi terbaru dari GitHub:
+    > cd $HOME\Documents\Verifyit
+    > git pull
+  lalu ulangi "pip install -r requirements.txt" (dengan
+  .venv aktif) dan "npm install" kalau ada library baru.
+
+
+--------------------------------------------------------------
+KALAU ADA MASALAH (TROUBLESHOOTING)
+--------------------------------------------------------------
+
+[1] "Model tidak ditemukan: ...\backend\model_final.joblib"
+    -> Model belum diunduh atau salah tempat/nama. Ulangi
+       langkah 3.4. Cek dengan "dir" di folder backend.
+    -> Windows kadang menyembunyikan ekstensi file. Di File
+       Explorer, buka tab View > centang "File name
+       extensions", lalu pastikan namanya
+       model_final.joblib (bukan model_final.joblib.zip).
+
+[2] unduh_model.py / gdown gagal ("Cannot retrieve the
+    public link", "Too many users have viewed or
+    downloaded", atau "Permission denied")
+    -> Google Drive kadang membatasi unduhan otomatis.
+       Pakai CARA B (unduh lewat browser). Kalau di browser
+       juga tidak bisa dibuka, minta Deveror mengatur
+       folder ke "Siapa saja yang memiliki link".
+
+[3] ".venv\Scripts\activate cannot be loaded because
+    running scripts is disabled on this system"
+    (atau error yang sama saat npm)
+    -> Jalankan sekali:
+       > Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+       ketik Y, lalu ulangi perintahnya.
+
+[4] "ModuleNotFoundError: No module named 'features'"
+    -> uvicorn dijalankan dari folder yang salah. Pastikan
+       kamu ada di folder backend:
+       > cd $HOME\Documents\Verifyit\backend
+       lalu jalankan lagi uvicorn main:app --port 8000.
+
+[5] "uvicorn : The term 'uvicorn' is not recognized" atau
+    "ModuleNotFoundError: No module named 'fastapi'"
+    (atau shap, sklearn, dll.)
+    -> Virtual environment belum aktif atau library belum
+       terpasang. Jalankan .venv\Scripts\activate (harus
+       muncul "(.venv)"), lalu pip install -r
+       requirements.txt.
+    -> Cara tanpa activate (kalau activate tetap gagal):
+       > .venv\Scripts\python -m pip install -r requirements.txt
+       > .venv\Scripts\python unduh_model.py
+       > .venv\Scripts\python -m uvicorn main:app --port 8000
+
+[6] Error saat pip install (misal scikit-learn gagal
+    dibangun, "Microsoft Visual C++ 14.0 is required", atau
+    "No matching distribution")
+    -> Hampir selalu karena versi Python. Cek dengan
+       python --version (venv aktif). Harus 3.11-3.13.
+       Hapus venv lalu buat ulang dengan Python 3.12:
+       > deactivate
+       > Remove-Item -Recurse -Force .venv
+       > py -3.12 -m venv .venv
+       lalu ulangi langkah 3.2 dan 3.3.
+
+[7] Error waktu memuat model, misal "InconsistentVersion
+    Warning", "AttributeError" atau "Can't get attribute
+    'PembuatFitur'"
+    -> Versi scikit-learn tidak sama dengan saat model
+       dibuat. Pakai requirements.txt apa adanya (jangan
+       upgrade scikit-learn sendiri) dan jalankan dari
+       folder backend.
+
+[8] Port sudah terpakai ("[Errno 10048] ... only one usage
+    of each socket address" atau "address already in use")
+    -> Biasanya backend lama masih jalan di jendela lain.
+       Tutup jendela itu, atau cari dan hentikan prosesnya:
+       > netstat -ano | findstr :8000
+       Angka paling kanan adalah PID, lalu:
+       > taskkill /PID <angka-PID> /F
+    -> Atau pakai port lain:
+       > uvicorn main:app --port 8001
+       lalu ubah frontend\.env menjadi
+         VITE_API_URL=http://localhost:8001
+       (buka dengan: notepad .env), simpan, lalu hentikan
+       dan jalankan ulang npm run dev.
+    -> Untuk frontend, Vite otomatis pindah ke 5174, 5175,
+       dst. Buka alamat yang tertulis di layar.
+
+[9] Di web muncul "Tidak bisa terhubung ke server.
+    Pastikan backend sudah berjalan."
+    -> Jendela PowerShell backend tertutup atau belum
+       selesai start. Cek http://localhost:8000/api/health.
+    -> Pastikan frontend\.env berisi
+       VITE_API_URL=http://localhost:8000 (tanpa garis
+       miring di akhir). Setelah mengubah .env, hentikan
+       (Ctrl+C) lalu jalankan lagi npm run dev.
+
+[10] Error CORS di console browser ("blocked by CORS
+     policy")
+    -> Backend hanya menerima frontend dari
+       http://localhost:<port> atau http://127.0.0.1:<port>.
+       Buka web lewat alamat itu (jangan lewat IP jaringan
+       seperti 192.168.x.x). Pastikan kode sudah versi
+       terbaru (git pull).
+
+[11] npm install gagal / "'vite' is not recognized" /
+     error soal versi Node
+    -> Cek node --version, minimal 20.19 (disarankan 22
+       ke atas). Pasang ulang Node.js LTS, buka PowerShell
+       baru, lalu:
+       > Remove-Item -Recurse -Force node_modules
+       > npm install
+
+[12] "py" atau "python" tidak dikenali, atau mengetik
+     "python" malah membuka Microsoft Store
+    -> Python belum masuk PATH. Instal ulang Python dari
+       python.org, CENTANG "Add python.exe to PATH", lalu
+       buka PowerShell baru.
+    -> Matikan alias Store: Settings > Apps > Advanced app
+       settings > App execution aliases > matikan
+       "python.exe" dan "python3.exe".
+
+[13] "git" atau "node" tidak dikenali
+    -> Program belum terpasang atau PowerShell dibuka
+       sebelum instalasi selesai. Tutup semua PowerShell,
+       buka lagi. Kalau masih, instal ulang.
+
+[14] Peringatan "Exception reading Public Suffix List" saat
+     backend jalan
+    -> Hanya peringatan (tldextract gagal mengunduh daftar
+       domain terbaru). Aplikasi tetap jalan memakai daftar
+       bawaan. Boleh diabaikan.
+
+[15] Antivirus / Windows Defender memblokir atau memindahkan
+     model_final.joblib
+    -> Cek Windows Security > Protection history, pulihkan
+       file-nya (Restore/Allow), lalu taruh lagi di folder
+       backend.
+
+Masih gagal? Kirim screenshot pesan error LENGKAP dari
+PowerShell ke Deveror.

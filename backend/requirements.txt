@@ -6,3 +6,4 @@ pandas==2.2.3
 numpy==2.4.6
 tldextract
 shap==0.54.1
+gdown  # hanya untuk unduh_model.py

@@ -1,6 +1,6 @@
 # API
 
-Backend: FastAPI, port default 8000. CORS hanya untuk `http://localhost:5173`. Dokumentasi interaktif di `/docs`.
+Backend: FastAPI, port default 8000. CORS hanya untuk frontend lokal (`http://localhost:<port>` dan `http://127.0.0.1:<port>`). Dokumentasi interaktif di `/docs`.
 
 ## GET /api/health
 ```json
